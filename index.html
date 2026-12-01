@@ -2104,10 +2104,92 @@
     // =========================================================================
     const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx0elKOpoVz1NWX0gTNR6w4BeGvFDafCZfADc4a17YxbvhlbUQM_p-LMHpuAxahKoA91w/exec';
     const STORAGE_KEY_SCRIPT_URL = 'ppm_smkz1_apps_script_url';
+    const STORAGE_KEY_LOCAL_STATE = 'ppm_smkz1_saved_state_v1';
 
     function getAppsScriptUrl() {
       const saved = (localStorage.getItem(STORAGE_KEY_SCRIPT_URL) || '').trim();
       return saved || DEFAULT_APPS_SCRIPT_URL.trim();
+    }
+
+    // Simpan salinan penuh ke localStorage pelayar supaya data & logo sentiasa lekat bila refresh
+    function saveStateToLocalStorage() {
+      try {
+        const snapshot = {
+          advisors: state.advisors,
+          students: state.students,
+          events: state.events,
+          involvements: state.involvements,
+          savedReports: state.savedReports,
+          weeklyReports: state.weeklyReports,
+          logos: state.logos,
+          organization: state.organization,
+          flowerPatrols: state.flowerPatrols,
+          attendanceMap: state.attendanceMap,
+          attendanceNotes: state.attendanceNotes
+        };
+        localStorage.setItem(STORAGE_KEY_LOCAL_STATE, JSON.stringify(snapshot));
+      } catch (err) {
+        console.warn('Simpanan localStorage penuh atau disekat:', err);
+      }
+    }
+
+    function loadStateFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_LOCAL_STATE);
+        if (!raw) return false;
+        const d = JSON.parse(raw);
+        if (!d || typeof d !== 'object') return false;
+        if (Array.isArray(d.advisors) && d.advisors.length > 0) state.advisors = d.advisors;
+        if (Array.isArray(d.students) && d.students.length > 0) state.students = d.students;
+        if (Array.isArray(d.events) && d.events.length > 0) state.events = d.events;
+        if (Array.isArray(d.involvements) && d.involvements.length > 0) state.involvements = d.involvements;
+        if (Array.isArray(d.savedReports) && d.savedReports.length > 0) state.savedReports = d.savedReports;
+        if (d.weeklyReports && typeof d.weeklyReports === 'object') state.weeklyReports = d.weeklyReports;
+        if (d.logos && d.logos.school) state.logos = d.logos;
+        if (d.organization && d.organization.pengetua) state.organization = d.organization;
+        if (Array.isArray(d.flowerPatrols) && d.flowerPatrols.length > 0) state.flowerPatrols = d.flowerPatrols;
+        if (d.attendanceMap && typeof d.attendanceMap === 'object') state.attendanceMap = d.attendanceMap;
+        if (d.attendanceNotes && typeof d.attendanceNotes === 'object') state.attendanceNotes = d.attendanceNotes;
+        return true;
+      } catch (err) {
+        console.warn('Gagal baca localStorage:', err);
+        return false;
+      }
+    }
+
+    // Mampatkan gambar secara automatik (maksimum 360px, JPEG 0.72) supaya < 35,000 aksara & lepas had Google Sheets
+    function compressImageFile(file, maxDim = 360, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Gagal membaca fail gambar'));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => resolve(e.target.result);
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
     }
 
     function updateSyncStatusBadge(text, connected = false) {
@@ -2120,6 +2202,7 @@
     }
 
     async function postToGoogleSheets(payload) {
+      saveStateToLocalStorage();
       const url = getAppsScriptUrl();
       if (!url) return null;
       try {
@@ -2133,12 +2216,12 @@
         if (json && json.ok) {
           updateSyncStatusBadge('✅ Disambung • Google Sheets Aktif', true);
         } else {
-          updateSyncStatusBadge('⚠️ Ralat Simpan Sheets', false);
+          updateSyncStatusBadge('⚠️ Ralat Simpan Sheets: ' + ((json && json.error) || ''), false);
         }
         return json;
       } catch (err) {
         console.warn('Apps Script POST gagal:', err);
-        updateSyncStatusBadge('⚠️ Gagal Sambung Sheets', false);
+        updateSyncStatusBadge('⚠️ Gagal Sambung Sheets (Data disimpan di pelayar)', false);
         return null;
       }
     }
@@ -2997,30 +3080,30 @@
         if (el) el.src = unitSrc;
       });
     }
-
-    function handleLogoUpload(event, target) {
+    async function handleLogoUpload(event, target) {
       if (state.userRole !== 'Guru Penasihat') return;
       const file = event.target.files && event.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
+      try {
+        const compressedDataUrl = await compressImageFile(file, 260, 0.78);
         if (target === 'school') {
-          state.logos.school = e.target.result;
-          showToast('Logo SMK Zainab 1 berjaya dikemas kini!', 'success');
+          state.logos.school = compressedDataUrl;
+          showToast('Logo SMK Zainab 1 berjaya dimampatkan & disimpan!', 'success');
         } else if (target === 'unit') {
-          state.logos.unit = e.target.result;
-          showToast('Logo Pandu Puteri Malaysia berjaya dikemas kini!', 'success');
+          state.logos.unit = compressedDataUrl;
+          showToast('Logo Pandu Puteri Malaysia berjaya dimampatkan & disimpan!', 'success');
         }
         syncAllLogos();
-        postToGoogleSheets({
+        await postToGoogleSheets({
           action: 'saveOrgAndLogos',
           logos: state.logos,
           organization: state.organization,
           flowerPatrols: state.flowerPatrols,
           advisors: state.advisors
         });
-      };
-      reader.readAsDataURL(file);
+      } catch (err) {
+        showToast('Gagal memproses gambar logo.', 'warning');
+      }
     }
 
     function resetLogoDefault(target) {
@@ -3757,22 +3840,21 @@
       refreshReportAndPoster();
     }
 
-    function handleActivityPhotosUpload(event) {
+    async function handleActivityPhotosUpload(event) {
       const files = Array.from(event.target.files || []);
       if (files.length === 0) return;
-      files.forEach((f, idx) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          state.report.photos.push({
-            id: 'rp-' + Date.now() + '-' + idx,
-            caption: f.name.replace(/\.[^/.]+$/, ''),
-            src: e.target.result
-          });
-          renderReportPhotoChips();
-          refreshReportAndPoster();
-        };
-        reader.readAsDataURL(f);
-      });
+      for (let idx = 0; idx < files.length; idx += 1) {
+        const f = files[idx];
+        const compressed = await compressImageFile(f, 480, 0.72);
+        state.report.photos.push({
+          id: 'rp-' + Date.now() + '-' + idx,
+          caption: f.name.replace(/\.[^/.]+$/, ''),
+          src: compressed
+        });
+      }
+      renderReportPhotoChips();
+      refreshReportAndPoster();
+      saveStateToLocalStorage();
     }
 
     function loadSamplePanduReport() {
@@ -4243,67 +4325,78 @@
       pengetuaIn.value = state.organization.pengetua;
       pkIn.value = state.organization.pkKoko;
       guruIn.value = state.organization.guruPenasihatUtama;
-      document.getElementById('org-prev-pengetua').src = state.organization.pengetuaPhoto;
-      document.getElementById('org-prev-pk').src = state.organization.pkPhoto;
-      document.getElementById('org-prev-guru').src = state.organization.guruPhoto;
+
+      const prevPengetua = document.getElementById('org-prev-pengetua');
+      if (prevPengetua) prevPengetua.src = state.organization.pengetuaPhoto;
+      const prevPk = document.getElementById('org-prev-pk');
+      if (prevPk) prevPk.src = state.organization.pkPhoto;
+      const prevGuru = document.getElementById('org-prev-guru');
+      if (prevGuru) prevGuru.src = state.organization.guruPhoto;
+
       renderAjkEditRows();
     }
 
-    function handleOrgLeaderPhotoUpload(event, key) {
+    async function handleOrgLeaderPhotoUpload(event, key) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        if (key === 'pengetua') {
-          state.organization.pengetuaPhoto = e.target.result;
-          document.getElementById('org-prev-pengetua').src = e.target.result;
-        } else if (key === 'pkKoko') {
-          state.organization.pkPhoto = e.target.result;
-          document.getElementById('org-prev-pk').src = e.target.result;
-        } else if (key === 'guru') {
-          state.organization.guruPhoto = e.target.result;
-          document.getElementById('org-prev-guru').src = e.target.result;
-          if (state.advisors[0]) {
-            state.advisors[0].photo = e.target.result;
-            renderAdvisorProfileCard();
-          }
+      const compressed = await compressImageFile(file, 260, 0.75);
+      if (key === 'pengetua') {
+        state.organization.pengetuaPhoto = compressed;
+        document.getElementById('org-prev-pengetua').src = compressed;
+      } else if (key === 'pkKoko') {
+        state.organization.pkPhoto = compressed;
+        document.getElementById('org-prev-pk').src = compressed;
+      } else if (key === 'guru') {
+        state.organization.guruPhoto = compressed;
+        document.getElementById('org-prev-guru').src = compressed;
+        if (state.advisors[0]) {
+          state.advisors[0].photo = compressed;
+          renderAdvisorProfileCard();
         }
-        renderOrgChartBody();
-        showToast('Gambar carta organisasi berjaya dimuat naik!', 'success');
-      };
-      reader.readAsDataURL(file);
+      }
+      renderOrgChartBody();
+      await postToGoogleSheets({
+        action: 'saveOrgAndLogos',
+        logos: state.logos,
+        organization: state.organization,
+        flowerPatrols: state.flowerPatrols,
+        advisors: state.advisors
+      });
+      showToast('Gambar carta organisasi berjaya dimampatkan & disimpan!', 'success');
     }
 
-    function handleAjkRowPhotoUpload(event, idx) {
+    async function handleAjkRowPhotoUpload(event, idx) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
       state.organization.ajkTertinggi = collectAjkRowsFromInputs();
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        if (state.organization.ajkTertinggi[idx]) {
-          state.organization.ajkTertinggi[idx].photo = e.target.result;
-        }
-        renderAjkEditRows();
-        renderOrgChartBody();
-        showToast('Gambar AJK dikemas kini!', 'success');
-      };
-      reader.readAsDataURL(file);
+      const compressed = await compressImageFile(file, 240, 0.75);
+      if (state.organization.ajkTertinggi[idx]) {
+        state.organization.ajkTertinggi[idx].photo = compressed;
+      }
+      renderAjkEditRows();
+      renderOrgChartBody();
+      saveStateToLocalStorage();
+      showToast('Gambar AJK dikemas kini!', 'success');
     }
 
-    function handleOrgPatrolPhotoUpload(event) {
+    async function handleOrgPatrolPhotoUpload(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
       const pId = document.getElementById('org-patrol-edit-select').value;
       const patrol = state.flowerPatrols.find((p) => p.id === pId);
       if (!patrol) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        patrol.photo = e.target.result;
-        renderOrgChartBody();
-        if (state.activeTab === 'admin' && state.adminSubtab === 'patrols') renderFlowerPatrolCards();
-        showToast(`Gambar Kumpulan ${patrol.name} berjaya dimuat naik!`, 'success');
-      };
-      reader.readAsDataURL(file);
+      const compressed = await compressImageFile(file, 420, 0.72);
+      patrol.photo = compressed;
+      renderOrgChartBody();
+      if (state.activeTab === 'admin' && state.adminSubtab === 'patrols') renderFlowerPatrolCards();
+      await postToGoogleSheets({
+        action: 'saveOrgAndLogos',
+        logos: state.logos,
+        organization: state.organization,
+        flowerPatrols: state.flowerPatrols,
+        advisors: state.advisors
+      });
+      showToast(`Gambar Kumpulan ${patrol.name} berjaya disimpan!`, 'success');
     }
 
     function toggleOrgEditMode() {
@@ -4841,7 +4934,7 @@
       m.classList.remove('flex');
     }
 
-    function saveAdvisorModalChanges() {
+    async function saveAdvisorModalChanges() {
       if (state.userRole !== 'Guru Penasihat') return;
       const adv = (state.advisors || []).find((a) => a.id === state.activeAdvisorModalId);
       if (!adv) return;
@@ -4853,37 +4946,28 @@
       adv.groupTag = document.getElementById('adv-ed-patrol').value || adv.groupTag;
       adv.role = document.getElementById('adv-ed-role').value.trim() || adv.role;
 
-      const finishUpdate = () => {
-        if (adv.id === 'adv-1') {
-          state.organization.guruPenasihatUtama = adv.name;
-          state.organization.guruPhoto = adv.photo;
-        }
-        renderAdvisorProfileCard();
-        renderAdvisorsDirectory();
-        renderOrgChartBody();
-        closeAdvisorDetailModal();
-        postToGoogleSheets({
-          action: 'saveOrgAndLogos',
-          logos: state.logos,
-          organization: state.organization,
-          flowerPatrols: state.flowerPatrols,
-          advisors: state.advisors
-        });
-        showToast(`Profil ${adv.name} berjaya dikemas kini!`, 'success');
-      };
-
       const fileInput = document.getElementById('adv-ed-photo');
       const file = fileInput && fileInput.files && fileInput.files[0];
       if (file) {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          adv.photo = e.target.result;
-          finishUpdate();
-        };
-        reader.readAsDataURL(file);
-      } else {
-        finishUpdate();
+        adv.photo = await compressImageFile(file, 260, 0.75);
       }
+
+      if (adv.id === 'adv-1') {
+        state.organization.guruPenasihatUtama = adv.name;
+        state.organization.guruPhoto = adv.photo;
+      }
+      renderAdvisorProfileCard();
+      renderAdvisorsDirectory();
+      renderOrgChartBody();
+      closeAdvisorDetailModal();
+      await postToGoogleSheets({
+        action: 'saveOrgAndLogos',
+        logos: state.logos,
+        organization: state.organization,
+        flowerPatrols: state.flowerPatrols,
+        advisors: state.advisors
+      });
+      showToast(`Profil ${adv.name} berjaya dikemas kini!`, 'success');
     }
 
     // Student Profile Modal
@@ -4943,7 +5027,7 @@
       m.classList.remove('flex');
     }
 
-    function saveStudentProfileChanges() {
+    async function saveStudentProfileChanges() {
       if (state.userRole !== 'Guru Penasihat') return;
       const st = state.students.find((s) => s.id === state.activeProfileStudentId);
       if (!st) return;
@@ -4954,25 +5038,16 @@
         if (inv.studentId === st.id) inv.patrol = st.patrol;
       });
 
-      const done = () => {
-        renderAllActiveViews();
-        openStudentProfileModal(st.id);
-        postToGoogleSheets({ action: 'syncStudents', students: state.students });
-        showToast(`Profil ${st.name} (${getStudentCategoryByForm(st.form)}) dikemas kini!`, 'success');
-      };
-
       const photoInput = document.getElementById('prof-photo-input');
       const file = photoInput && photoInput.files && photoInput.files[0];
       if (file) {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          st.avatar = e.target.result;
-          done();
-        };
-        reader.readAsDataURL(file);
-      } else {
-        done();
+        st.avatar = await compressImageFile(file, 240, 0.75);
       }
+
+      renderAllActiveViews();
+      openStudentProfileModal(st.id);
+      await postToGoogleSheets({ action: 'syncStudents', students: state.students });
+      showToast(`Profil ${st.name} (${getStudentCategoryByForm(st.form)}) dikemas kini!`, 'success');
     }
 
     // =========================================================================
@@ -5496,27 +5571,23 @@
       );
     }
 
-    function handlePatrolPhotoUpload(event, patrolId) {
+    async function handlePatrolPhotoUpload(event, patrolId) {
       if (state.userRole !== 'Guru Penasihat') return;
       const file = event.target.files && event.target.files[0];
       if (!file) return;
       const patrol = state.flowerPatrols.find((p) => p.id === patrolId);
       if (!patrol) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        patrol.photo = e.target.result;
-        renderFlowerPatrolCards();
-        renderOrgChartBody();
-        postToGoogleSheets({
-          action: 'saveOrgAndLogos',
-          logos: state.logos,
-          organization: state.organization,
-          flowerPatrols: state.flowerPatrols,
-          advisors: state.advisors
-        });
-        showToast(`Gambar Kumpulan ${patrol.name} dikemas kini!`, 'success');
-      };
-      reader.readAsDataURL(file);
+      patrol.photo = await compressImageFile(file, 420, 0.72);
+      renderFlowerPatrolCards();
+      renderOrgChartBody();
+      await postToGoogleSheets({
+        action: 'saveOrgAndLogos',
+        logos: state.logos,
+        organization: state.organization,
+        flowerPatrols: state.flowerPatrols,
+        advisors: state.advisors
+      });
+      showToast(`Gambar Kumpulan ${patrol.name} berjaya dimampatkan & disimpan!`, 'success');
     }
 
     function renderFlowerPatrolCards() {
@@ -5640,6 +5711,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      loadStateFromLocalStorage();
       syncAllLogos();
       syncDynamicFlowerPatrolDropdowns();
       renderAdvisorProfileCard();
