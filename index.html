@@ -203,17 +203,31 @@
         visibility: visible !important;
       }
       body.print-mode-org #printable-org-container {
-        position: fixed !important;
+        position: absolute !important;
         left: 0 !important;
         top: 0 !important;
         width: 100% !important;
+        max-width: 100% !important;
         margin: 0 !important;
-        padding: 8mm !important;
+        padding: 5mm 6mm !important;
         box-shadow: none !important;
         background: #FFFFFF !important;
         border: 1.5px solid #3B0D3C !important;
+        zoom: 0.72;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
+      }
+      body.print-mode-org #printable-org-container .org-tier-card {
+        padding: 0.5rem 0.65rem !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      body.print-mode-org #printable-org-container .org-connector-v {
+        height: 12px !important;
+      }
+      body.print-mode-org #printable-org-container .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 0.55rem !important;
       }
       .no-print {
         display: none !important;
@@ -1179,6 +1193,14 @@
 
           <div class="space-y-2">
             <div class="flex items-center justify-between">
+              <p class="font-bold text-royal-900">👩‍🏫 Senarai Guru Penasihat (Bawah Ketua Guru Penasihat)</p>
+              <button type="button" onclick="addOrgAdvisorRow()" class="px-3 py-1 rounded-xl bg-royal-100 text-royal-900 font-bold cursor-pointer">+ Tambah Guru Penasihat</button>
+            </div>
+            <div id="org-advisors-edit-rows" class="space-y-2"></div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
               <p class="font-bold text-royal-900">Senarai Jawatan AJK Tertinggi</p>
               <button type="button" onclick="addAjkPositionRow()" class="px-3 py-1 rounded-xl bg-royal-100 text-royal-900 font-bold cursor-pointer">+ Tambah Jawatan</button>
             </div>
@@ -2132,6 +2154,12 @@
         pkPhoto: 'https://placehold.co/120x120/FFFBEB/0284C7?text=PKK',
         guruPenasihatUtama: 'Pn. Hjh. Rohani binti Ismail',
         guruPhoto: 'https://placehold.co/120x120/E0F2FE/0C4A6E?text=GP1',
+        guruPenasihatList: [
+          { id: 'org-gp-1', name: 'Cik Nurul Huda binti Ahmad', role: 'Setiausaha Guru Penasihat', photo: 'https://placehold.co/120x120/FFFBEB/0284C7?text=GP2' },
+          { id: 'org-gp-2', name: 'Pn. Norazlina binti Mat Zain', role: 'Bendahari Guru Penasihat', photo: 'https://placehold.co/120x120/E0F2FE/0284C7?text=GP3' },
+          { id: 'org-gp-3', name: 'Pn. Zalina binti Mohamed', role: 'Guru Penasihat', photo: 'https://placehold.co/120x120/FFFBEB/0C4A6E?text=GP4' },
+          { id: 'org-gp-4', name: 'Pn. Farah Nadia binti Razak', role: 'Guru Penasihat', photo: 'https://placehold.co/120x120/E0F2FE/0C4A6E?text=GP5' }
+        ],
         ajkTertinggi: [
           { id: 'ajk-1', role: 'Pengerusi', name: 'Wan Nurul Farhana binti Wan Yusoff', form: 'Tingkatan 5', photo: 'https://placehold.co/120x120/FFFBEB/0284C7?text=WF' },
           { id: 'ajk-2', role: 'Naib Pengerusi', name: 'Nurul Aisyah binti Kamarul', form: 'Tingkatan 4', photo: 'https://placehold.co/120x120/E0F2FE/0C4A6E?text=NA' },
@@ -4022,6 +4050,98 @@
       renderAjkEditorRows();
     }
 
+    function ensureOrgGuruList() {
+      if (!Array.isArray(state.organization.guruPenasihatList)) {
+        state.organization.guruPenasihatList = (state.advisors || []).slice(1, 5).map((a, i) => ({
+          id: 'org-gp-' + (i + 1),
+          name: a.name,
+          role: a.role || 'Guru Penasihat',
+          photo: a.photo || 'https://placehold.co/120x120/E0F2FE/0C4A6E?text=GP'
+        }));
+      }
+      return state.organization.guruPenasihatList;
+    }
+
+    function renderOrgAdvisorsEditorRows() {
+      const container = document.getElementById('org-advisors-edit-rows');
+      if (!container) return;
+      const list = ensureOrgGuruList();
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-[11px] text-ink-500 italic bg-white p-2.5 rounded-xl border border-royal-100">Tiada guru penasihat tambahan. Klik "+ Tambah Guru Penasihat" untuk menambah.</p>`;
+        return;
+      }
+      container.innerHTML = list
+        .map(
+          (gp, idx) => `
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-white p-2.5 rounded-2xl border border-royal-100 text-xs">
+              <div class="sm:col-span-5">
+                <input type="text" value="${escapeHtml(gp.name)}" onchange="updateOrgAdvisorField(${idx}, 'name', this.value)" placeholder="Nama Guru Penasihat" class="w-full rounded-xl border border-royal-200 bg-royal-50/40 px-2.5 py-1.5 font-bold" />
+              </div>
+              <div class="sm:col-span-4">
+                <input type="text" value="${escapeHtml(gp.role)}" onchange="updateOrgAdvisorField(${idx}, 'role', this.value)" placeholder="Peranan / Jawatan" class="w-full rounded-xl border border-royal-200 bg-royal-50/40 px-2.5 py-1.5" />
+              </div>
+              <div class="sm:col-span-2 flex items-center gap-1.5">
+                <img src="${gp.photo || 'https://placehold.co/96x96/E0F2FE/0C4A6E?text=GP'}" alt="GP" class="w-8 h-8 rounded-lg object-cover border border-royal-200 shrink-0" />
+                <input type="file" accept="image/*" onchange="handleOrgAdvisorRowPhotoUpload(event, ${idx})" class="w-full text-[10px] cursor-pointer" />
+              </div>
+              <div class="sm:col-span-1 text-right">
+                <button type="button" onclick="removeOrgAdvisorRow(${idx})" class="px-2 py-1 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 font-bold cursor-pointer">🗑️</button>
+              </div>
+            </div>
+          `
+        )
+        .join('');
+    }
+
+    function updateOrgAdvisorField(idx, key, val) {
+      const list = ensureOrgGuruList();
+      if (list[idx]) list[idx][key] = val;
+    }
+
+    function addOrgAdvisorRow() {
+      if (state.userRole !== 'Guru Penasihat') return;
+      const list = ensureOrgGuruList();
+      list.push({
+        id: 'org-gp-' + Date.now(),
+        name: 'Nama Guru Penasihat',
+        role: 'Guru Penasihat',
+        photo: 'https://placehold.co/120x120/E0F2FE/0C4A6E?text=GP'
+      });
+      renderOrgAdvisorsEditorRows();
+      renderOrgChartBody();
+    }
+
+    function removeOrgAdvisorRow(idx) {
+      if (state.userRole !== 'Guru Penasihat') return;
+      const list = ensureOrgGuruList();
+      list.splice(idx, 1);
+      renderOrgAdvisorsEditorRows();
+      renderOrgChartBody();
+    }
+
+    async function handleOrgAdvisorRowPhotoUpload(event, idx) {
+      if (state.userRole !== 'Guru Penasihat') return;
+      const list = ensureOrgGuruList();
+      const file = event.target.files && event.target.files[0];
+      if (!file || !list[idx]) return;
+      try {
+        const compressed = await compressImageFile(file, 240, 0.75);
+        list[idx].photo = compressed;
+        renderOrgAdvisorsEditorRows();
+        renderOrgChartBody();
+        postToGoogleSheets({
+          action: 'saveOrgAndLogos',
+          logos: state.logos,
+          organization: state.organization,
+          flowerPatrols: state.flowerPatrols,
+          advisors: state.advisors
+        });
+        showToast('Gambar guru penasihat dikemaskini!', 'success');
+      } catch (err) {
+        showToast('Gagal memproses gambar.', 'warning');
+      }
+    }
+
     function saveSchoolAndAjkOrg() {
       if (state.userRole !== 'Guru Penasihat') return;
       state.organization.pengetua = document.getElementById('org-ed-pengetua').value.trim() || state.organization.pengetua;
@@ -4131,6 +4251,7 @@
       document.getElementById('org-prev-pk').src = state.organization.pkPhoto;
       document.getElementById('org-prev-guru').src = state.organization.guruPhoto;
 
+      renderOrgAdvisorsEditorRows();
       renderAjkEditorRows();
       populateOrgPatrolDropdowns();
       syncOrgEditorPermissions();
@@ -4176,6 +4297,34 @@
               </div>
             </div>
             <div class="org-connector-v"></div>
+
+            ${
+              ensureOrgGuruList().length > 0
+                ? `
+                  <div class="w-full org-branch-wrapper mb-1">
+                    <p class="text-center text-[11px] font-extrabold uppercase tracking-wider text-purple-900 mb-2.5">👩‍🏫 Barisan Guru Penasihat</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                      ${ensureOrgGuruList()
+                        .map(
+                          (gp) => `
+                            <div class="org-branch-item">
+                              <div class="org-tier-card text-center flex flex-col items-center gap-1.5 h-full" style="background:#FAF5FF;border-color:#7E22CE;">
+                                <img src="${gp.photo || 'https://placehold.co/120x120/E0F2FE/0C4A6E?text=GP'}" alt="${escapeHtml(gp.name)}" class="w-12 h-12 rounded-2xl object-cover border-2 border-purple-400 bg-white" />
+                                <div>
+                                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-purple-800">${escapeHtml(gp.role || 'Guru Penasihat')}</span>
+                                  <p class="text-xs sm:text-sm font-bold text-slate-900 mt-0.5">${escapeHtml(gp.name)}</p>
+                                </div>
+                              </div>
+                            </div>
+                          `
+                        )
+                        .join('')}
+                    </div>
+                  </div>
+                  <div class="org-connector-v"></div>
+                `
+                : ''
+            }
 
             <div class="w-full org-branch-wrapper">
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -4311,7 +4460,16 @@
       renderOrgChartBody();
       document.body.classList.remove('print-mode-report', 'print-mode-att12', 'print-mode-org');
       document.body.classList.add('print-mode-org');
-      setTimeout(() => window.print(), 140);
+
+      let dynamicPageStyle = document.getElementById('dynamic-print-page-style');
+      if (!dynamicPageStyle) {
+        dynamicPageStyle = document.createElement('style');
+        dynamicPageStyle.id = 'dynamic-print-page-style';
+        document.head.appendChild(dynamicPageStyle);
+      }
+      dynamicPageStyle.textContent = '@page { size: A4 landscape; margin: 6mm; }';
+
+      setTimeout(() => window.print(), 150);
     }
 
     // =========================================================================
