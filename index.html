@@ -1127,8 +1127,8 @@
             <div class="blue-cream-card rounded-3xl p-5 space-y-4">
               <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-royal-200 pb-3">
                 <div>
-                  <h3 class="font-display text-base sm:text-lg font-bold text-ink-900">🎨 Penjana Poster Media Sosial AI</h3>
-                  <p class="text-xs text-ink-500">Hasilkan poster ringkas &amp; estetik untuk Instagram, WhatsApp &amp; hebahan unit</p>
+                  <h3 class="font-display text-base sm:text-lg font-bold text-ink-900">🎨 Penjana Poster Hebahan AI (Gaya Ilustrasi Sekolah)</h3>
+                  <p class="text-xs text-ink-500">Jana poster penuh berilustrasi watak Pandu Puteri / SMK Zainab 1 lengkap dengan tipografi menarik!</p>
                 </div>
                 <button
                   type="button"
@@ -1139,14 +1139,37 @@
                 </button>
               </div>
 
+              <!-- Pilihan Mod Poster -->
+              <div class="rounded-2xl bg-white border border-royal-200 p-3 space-y-2 text-xs">
+                <span class="block font-extrabold text-royal-900">✨ Pilih Mod Rekaan Poster:</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    id="poster-mode-fullai-btn"
+                    onclick="setPosterRenderMode('full_ai')"
+                    class="px-3 py-2 rounded-xl font-bold bg-royal-600 text-white text-left cursor-pointer"
+                  >
+                    🎨 Poster Penuh AI (Ilustrasi + Tipografi)
+                  </button>
+                  <button
+                    type="button"
+                    id="poster-mode-overlay-btn"
+                    onclick="setPosterRenderMode('overlay')"
+                    class="px-3 py-2 rounded-xl font-bold bg-royal-50 text-ink-700 hover:bg-royal-100 text-left cursor-pointer"
+                  >
+                    🖼️ Kad Teks + Foto Aktiviti Sendiri
+                  </button>
+                </div>
+              </div>
+
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div>
                   <label for="poster-title-input" class="block font-bold text-ink-700 mb-1">Tajuk Utama Poster</label>
                   <input type="text" id="poster-title-input" oninput="renderPosterPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-xs sm:text-sm font-bold" />
                 </div>
                 <div>
-                  <label for="poster-badge-input" class="block font-bold text-ink-700 mb-1">Label Kategori / Sorotan</label>
-                  <input type="text" id="poster-badge-input" value="SOROTAN AKTIVITI UNIT" oninput="renderPosterPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-xs sm:text-sm" />
+                  <label for="poster-badge-input" class="block font-bold text-ink-700 mb-1">Sub-Tajuk / Siri (Cth: KALI KE 7)</label>
+                  <input type="text" id="poster-badge-input" value="PERJUMPAAN MINGGUAN" oninput="renderPosterPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-xs sm:text-sm" />
                 </div>
                 <div>
                   <label for="poster-datetime-input" class="block font-bold text-ink-700 mb-1">Tarikh &amp; Masa</label>
@@ -1158,35 +1181,91 @@
                 </div>
               </div>
 
-              <div>
-                <label for="poster-highlight-input" class="block text-xs font-bold text-ink-700 mb-1">Ringkasan Menarik / Pencapaian</label>
-                <textarea id="poster-highlight-input" rows="2" oninput="renderPosterPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-xs sm:text-sm"></textarea>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div>
+                  <label for="poster-highlight-input" class="block font-bold text-ink-700 mb-1">Catatan Kehadiran / Slogan</label>
+                  <input type="text" id="poster-highlight-input" value="KEHADIRAN WAJIB BAGI SEMUA AHLI • Bersama kita aktif, bersatu kita cemerlang!" oninput="renderPosterPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-xs sm:text-sm" />
+                </div>
+                <div>
+                  <label for="poster-uniform-select" class="block font-bold text-ink-700 mb-1">👧🏻 Pakaian Watak Ilustrasi</label>
+                  <select id="poster-uniform-select" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 font-semibold">
+                    <option value="pandu_puteri">Uniform Pandu Puteri Malaysia (Biru &amp; Skaf)</option>
+                    <option value="baju_kurung">Baju Kurung Putih &amp; Kain Biru SMK Zainab 1</option>
+                    <option value="tshirt_unit">T-Shirt Kokurikulum &amp; Tudung</option>
+                  </select>
+                </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                 <div>
-                  <label for="poster-theme-select" class="block font-bold text-ink-700 mb-1">🎨 Tema Warna Poster</label>
+                  <label for="poster-theme-select" class="block font-bold text-ink-700 mb-1">🎨 Tema Warna</label>
                   <select id="poster-theme-select" onchange="renderPosterPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 font-semibold">
-                    <option value="royal">Biru Diraja &amp; Emas</option>
-                    <option value="blush">Pastel Lavender &amp; Rose</option>
-                    <option value="emerald">Hijau Alam &amp; Krim</option>
+                    <option value="royal">Biru Diraja, Merah Jambu &amp; Kuning</option>
+                    <option value="blush">Pastel Lavender, Rose &amp; Krim</option>
+                    <option value="emerald">Hijau Alam, Biru &amp; Emas</option>
                   </select>
                 </div>
                 <div>
                   <label for="poster-ratio-select" class="block font-bold text-ink-700 mb-1">📐 Saiz / Nisbah</label>
                   <select id="poster-ratio-select" onchange="renderPosterPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 font-semibold">
-                    <option value="3:4">Potret Media (3:4)</option>
+                    <option value="3:4">Potret Hebahan (3:4)</option>
                     <option value="1:1">Segi Empat IG (1:1)</option>
-                    <option value="9:16">Story / Status (9:16)</option>
+                    <option value="9:16">Story / WhatsApp Status (9:16)</option>
                   </select>
                 </div>
                 <div>
                   <label for="poster-ai-style" class="block font-bold text-ink-700 mb-1">✨ Gaya Ilustrasi AI</label>
                   <select id="poster-ai-style" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 font-semibold">
+                    <option value="school_cartoon">Kartun 2D Sekolah Malaysia (Ceria &amp; Kemas)</option>
                     <option value="watercolor">Cat Air Estetik &amp; Flora</option>
-                    <option value="modern">Moden Minimalis &amp; Ceria</option>
                     <option value="scout">Perkhemahan &amp; Kepanduan</option>
                   </select>
+                </div>
+              </div>
+
+              <!-- Tambahan: Pilihan Foto Latar Sebenar & Tetapan API Key Pilihan -->
+              <div class="rounded-2xl bg-white border border-royal-200 p-3.5 space-y-2.5 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-extrabold text-royal-900">🖼️ Pilihan Foto Aktiviti / Kunci API Gemini</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button
+                      type="button"
+                      onclick="useReportPhotoAsPosterBg()"
+                      class="px-2.5 py-1 rounded-xl bg-royal-100 hover:bg-royal-200 text-royal-900 font-bold cursor-pointer"
+                    >
+                      📸 Guna Foto Laporan
+                    </button>
+                    <button
+                      type="button"
+                      onclick="clearPosterBgImage()"
+                      class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer"
+                    >
+                      🔄 Reset Poster
+                    </button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label for="poster-custom-bg-file" class="block font-semibold text-ink-700 mb-1">Muat Naik Foto Sendiri (Mod Kad Teks)</label>
+                    <input
+                      type="file"
+                      id="poster-custom-bg-file"
+                      accept="image/*"
+                      onchange="handlePosterCustomBgUpload(event)"
+                      class="block w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-xl file:border-0 file:font-bold file:bg-royal-100 file:text-royal-900 cursor-pointer"
+                    />
+                  </div>
+                  <div>
+                    <label for="poster-gemini-api-key" class="block font-semibold text-ink-700 mb-1">Kunci API Gemini (Jika buka di GitHub)</label>
+                    <input
+                      type="password"
+                      id="poster-gemini-api-key"
+                      onchange="savePosterGeminiKey(this.value)"
+                      placeholder="AIzaSy... (Pilihan)"
+                      class="w-full rounded-xl border border-royal-200 bg-royal-50/40 px-2.5 py-1 text-xs"
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -1197,7 +1276,7 @@
                   onclick="generateAIPosterVisual()"
                   class="flex-1 min-w-[170px] px-4 py-2.5 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white text-xs sm:text-sm font-bold cursor-pointer inline-flex items-center justify-center gap-1.5"
                 >
-                  ✨ Jana Latar Poster AI
+                  ✨ Jana Poster Ilustrasi AI
                 </button>
                 <button
                   type="button"
@@ -1224,19 +1303,19 @@
                   />
                   <div id="poster-overlay-scrim" class="absolute inset-0 bg-gradient-to-b from-slate-950/45 via-slate-900/35 to-slate-950/80 pointer-events-none"></div>
 
-                  <!-- Top Header -->
-                  <div class="relative z-10 flex items-center justify-between gap-2">
+                  <!-- Top Header (Disembunyikan jika Mod Poster Penuh AI aktif) -->
+                  <div id="poster-overlay-header" class="relative z-10 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                       <img id="poster-school-logo" src="https://placehold.co/96x96/EAF3FC/1E3A8A?text=SMKZ1" alt="Logo Sekolah" class="w-10 h-10 rounded-xl object-cover border border-white/60 bg-white" />
                       <img id="poster-unit-logo" src="https://placehold.co/96x96/FFFBF2/2563EB?text=PPM" alt="Logo PPM" class="w-10 h-10 rounded-xl object-cover border border-white/60 bg-white" />
                     </div>
                     <span id="poster-out-badge" class="text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-300 text-slate-950 shadow-2xs">
-                      SOROTAN AKTIVITI UNIT
+                      PERJUMPAAN MINGGUAN
                     </span>
                   </div>
 
                   <!-- Center Content -->
-                  <div class="relative z-10 my-auto py-4 space-y-3">
+                  <div id="poster-overlay-body" class="relative z-10 my-auto py-4 space-y-3">
                     <p class="text-[11px] font-bold uppercase tracking-widest text-amber-200">
                       Persatuan Pandu Puteri Malaysia • SMK Zainab 1
                     </p>
@@ -1244,12 +1323,12 @@
                       Perjumpaan Mingguan &amp; Persiapan Perkhemahan Unit
                     </h4>
                     <div class="rounded-2xl bg-white/15 backdrop-blur-xs border border-white/25 p-3.5 text-xs leading-relaxed text-white/95">
-                      <p id="poster-out-highlight">Semua kumpulan bunga melengkapkan senarai semak peralatan dengan teratur dan bersemangat.</p>
+                      <p id="poster-out-highlight">KEHADIRAN WAJIB BAGI SEMUA AHLI • Bersama kita aktif, bersatu kita cemerlang!</p>
                     </div>
                   </div>
 
                   <!-- Bottom Footer -->
-                  <div class="relative z-10 pt-3 border-t border-white/25 flex flex-col gap-1.5 text-xs">
+                  <div id="poster-overlay-footer" class="relative z-10 pt-3 border-t border-white/25 flex flex-col gap-1.5 text-xs">
                     <div class="flex items-center justify-between gap-2 font-semibold text-amber-100">
                       <span>📅 <span id="poster-out-datetime">18 November 2026</span></span>
                     </div>
@@ -1261,7 +1340,7 @@
                 </div>
               </div>
               <p id="poster-ai-status-text" class="text-[11px] text-ink-500 mt-3 text-center">
-                Klik <strong>✨ Jana Latar Poster AI</strong> untuk menjana ilustrasi latar unik atau terus muat turun PNG.
+                Klik <strong>✨ Jana Poster Ilustrasi AI</strong> untuk menjana poster penuh bergaya ilustrasi sekolah lengkap dengan watak &amp; tipografi!
               </p>
             </div>
           </div>
@@ -2463,7 +2542,8 @@
       },
 
       posterAI: {
-        bgImageUrl: ''
+        bgImageUrl: '',
+        renderMode: 'full_ai'
       },
 
       advisors: [
@@ -3569,6 +3649,10 @@
       if (isPoster) {
         syncAllLogos();
         syncPosterFromCurrentReport(true);
+        const savedKeyInput = document.getElementById('poster-gemini-api-key');
+        if (savedKeyInput) {
+          savedKeyInput.value = localStorage.getItem('ppm_smkz1_gemini_key') || '';
+        }
       }
       if (isHistory) renderSavedReportsHistory();
     }
@@ -3851,45 +3935,54 @@
       } else {
         refreshReportAndPoster();
       }
-      document.body.classList.remove('print-mode-org', 'print-mode-att12', 'print-mode-report');
+      document.body.classList.remove('print-mode-report', 'print-mode-att12', 'print-mode-org');
       document.body.classList.add('print-mode-report');
       setTimeout(() => window.print(), 140);
     }
 
-    // =========================================================================
-    // SUBTAB POSTER MEDIA AI
-    // =========================================================================
+    function savePosterGeminiKey(val) {
+      const trimmed = (val || '').trim();
+      if (trimmed) {
+        localStorage.setItem('ppm_smkz1_gemini_key', trimmed);
+        showToast('Kunci API Gemini disimpan untuk sesi pelayar ini.', 'success');
+      } else {
+        localStorage.removeItem('ppm_smkz1_gemini_key');
+      }
+    }
+
     function syncPosterFromCurrentReport(silent = false) {
       const titleInput = document.getElementById('poster-title-input');
       const badgeInput = document.getElementById('poster-badge-input');
       const dtInput = document.getElementById('poster-datetime-input');
       const placeInput = document.getElementById('poster-place-input');
       const hlInput = document.getElementById('poster-highlight-input');
-      if (!titleInput) return;
 
       if (state.reportTemplateType === 'weekly') {
         const w = state.selectedWeek || 1;
-        const wkData = state.weeklyReports[w] || {};
-        titleInput.value = wkData.activity || `Perjumpaan Mingguan ${w}`;
+        const wk = state.weeklyReports[w] || {};
+        if (titleInput) titleInput.value = wk.activity || `Perjumpaan Mingguan ${w}`;
         if (badgeInput) badgeInput.value = `PERJUMPAAN MINGGUAN ${w}`;
-        if (dtInput) dtInput.value = wkData.datetime || '';
-        if (placeInput) placeInput.value = wkData.place || 'SMK Zainab 1';
-        if (hlInput) hlInput.value = `${wkData.kbat || ''} (${wkData.attendance || ''})`.trim();
+        if (dtInput) dtInput.value = wk.datetime || '-';
+        if (placeInput) placeInput.value = wk.place || 'SMK Zainab 1';
+        if (hlInput && wk.other) hlInput.value = wk.other;
       } else {
-        titleInput.value = state.report.program || 'Aktiviti Pandu Puteri SMK Zainab 1';
-        if (badgeInput) badgeInput.value = 'SOROTAN AKTIVITI UNIT';
-        if (dtInput) dtInput.value = state.report.tarikh || '';
-        if (placeInput) placeInput.value = state.report.tempat || 'SMK Zainab 1';
-        if (hlInput) hlInput.value = state.report.pencapaian || state.report.objektif || '';
+        const r = state.report || {};
+        if (titleInput) titleInput.value = r.program || 'Aktiviti Pandu Puteri';
+        if (badgeInput) badgeInput.value = 'PROGRAM UNIT BERUNIFORM';
+        if (dtInput) dtInput.value = r.tarikh || '-';
+        if (placeInput) placeInput.value = r.tempat || 'SMK Zainab 1';
+        if (hlInput && r.pencapaian) hlInput.value = r.pencapaian;
       }
 
       renderPosterPreview();
-      if (!silent) showToast('Maklumat laporan semasa ditarik ke poster!', 'info');
+      if (!silent) {
+        showToast('Maklumat poster disegerakkan daripada laporan semasa.', 'info');
+      }
     }
 
     function renderPosterPreview() {
       const title = document.getElementById('poster-title-input')?.value || 'Aktiviti Pandu Puteri';
-      const badge = document.getElementById('poster-badge-input')?.value || 'SOROTAN UNIT';
+      const badge = document.getElementById('poster-badge-input')?.value || 'PERJUMPAAN MINGGUAN';
       const dt = document.getElementById('poster-datetime-input')?.value || '-';
       const place = document.getElementById('poster-place-input')?.value || 'SMK Zainab 1';
       const hl = document.getElementById('poster-highlight-input')?.value || '';
@@ -3901,8 +3994,6 @@
       const outDt = document.getElementById('poster-out-datetime');
       const outPlace = document.getElementById('poster-out-place');
       const outHl = document.getElementById('poster-out-highlight');
-      const card = document.getElementById('poster-live-card');
-      const wrapper = document.getElementById('poster-preview-wrapper');
 
       if (outTitle) outTitle.textContent = title;
       if (outBadge) outBadge.textContent = badge;
@@ -3910,51 +4001,167 @@
       if (outPlace) outPlace.textContent = place;
       if (outHl) outHl.textContent = hl;
 
-      if (card && wrapper) {
-        let themeGrad = 'from-[#1E3A8A] via-[#3B4D7A] to-[#6D286E]';
-        if (theme === 'blush') themeGrad = 'from-[#7E57C2] via-[#B5658A] to-[#4A154B]';
-        if (theme === 'emerald') themeGrad = 'from-[#065F46] via-[#115E59] to-[#1E3A8A]';
-
-        let ratioCls = 'aspect-[3/4]';
-        wrapper.className = 'w-full max-w-[400px]';
-        if (ratio === '1:1') {
-          ratioCls = 'aspect-square';
-          wrapper.className = 'w-full max-w-[420px]';
-        } else if (ratio === '9:16') {
-          ratioCls = 'aspect-[9/16]';
-          wrapper.className = 'w-full max-w-[330px]';
-        }
-
-        card.className = `relative rounded-3xl overflow-hidden shadow-xl border-2 border-royal-200 ${ratioCls} flex flex-col justify-between p-6 text-white bg-gradient-to-br ${themeGrad}`;
+      const card = document.getElementById('poster-live-card');
+      if (card) {
+        const ratioCls =
+          ratio === '1:1' ? 'aspect-square' : ratio === '9:16' ? 'aspect-[9/16]' : 'aspect-[3/4]';
+        const gradCls =
+          theme === 'blush'
+            ? 'from-[#7E57C2] via-[#B5658A] to-[#4A154B]'
+            : theme === 'emerald'
+            ? 'from-[#065F46] via-[#115E59] to-[#1E3A8A]'
+            : 'from-[#1E3A8A] via-[#3B4D7A] to-[#6D286E]';
+        card.className = `relative rounded-3xl overflow-hidden shadow-xl border-2 border-royal-200 ${ratioCls} flex flex-col justify-between p-6 text-white bg-gradient-to-br ${gradCls}`;
       }
+    }
+
+    function setPosterRenderMode(mode) {
+      state.posterAI.renderMode = mode;
+      const isFullAI = mode === 'full_ai';
+
+      const fullBtn = document.getElementById('poster-mode-fullai-btn');
+      const ovBtn = document.getElementById('poster-mode-overlay-btn');
+      if (fullBtn && ovBtn) {
+        fullBtn.className = isFullAI
+          ? 'px-3 py-2 rounded-xl font-bold bg-royal-600 text-white text-left cursor-pointer'
+          : 'px-3 py-2 rounded-xl font-bold bg-royal-50 text-ink-700 hover:bg-royal-100 text-left cursor-pointer';
+        ovBtn.className = !isFullAI
+          ? 'px-3 py-2 rounded-xl font-bold bg-royal-600 text-white text-left cursor-pointer'
+          : 'px-3 py-2 rounded-xl font-bold bg-royal-50 text-ink-700 hover:bg-royal-100 text-left cursor-pointer';
+      }
+
+      const showOverlayText = !isFullAI || !state.posterAI.bgImageUrl;
+      document.getElementById('poster-overlay-scrim')?.classList.toggle('hidden', !showOverlayText);
+      document.getElementById('poster-overlay-header')?.classList.toggle('hidden', !showOverlayText);
+      document.getElementById('poster-overlay-body')?.classList.toggle('hidden', !showOverlayText);
+      document.getElementById('poster-overlay-footer')?.classList.toggle('hidden', !showOverlayText);
+
+      const bgImg = document.getElementById('poster-ai-bg-img');
+      if (bgImg && state.posterAI.bgImageUrl) {
+        bgImg.className = showOverlayText
+          ? 'absolute inset-0 w-full h-full object-cover opacity-45 pointer-events-none'
+          : 'absolute inset-0 w-full h-full object-cover opacity-100 pointer-events-none';
+      }
+    }
+
+    function applyPosterBackgroundUrl(imgSrc, statusMsg) {
+      const bgImg = document.getElementById('poster-ai-bg-img');
+      const statusText = document.getElementById('poster-ai-status-text');
+      state.posterAI.bgImageUrl = imgSrc || '';
+      if (bgImg) {
+        if (imgSrc) {
+          bgImg.src = imgSrc;
+          bgImg.classList.remove('hidden');
+        } else {
+          bgImg.src = '';
+          bgImg.classList.add('hidden');
+        }
+      }
+      setPosterRenderMode(state.posterAI.renderMode || 'full_ai');
+      if (statusText && statusMsg) {
+        statusText.textContent = statusMsg;
+      }
+    }
+
+    async function handlePosterCustomBgUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file, 900, 0.82);
+        state.posterAI.renderMode = 'overlay';
+        applyPosterBackgroundUrl(compressed, '✅ Foto aktiviti berjaya digunakan sebagai latar poster!');
+        showToast('Foto latar poster berjaya dimuat naik!', 'success');
+      } catch (err) {
+        showToast('Gagal membaca fail gambar latar.', 'warning');
+      }
+    }
+
+    function useReportPhotoAsPosterBg() {
+      const photos = state.report?.photos || [];
+      if (photos.length === 0) {
+        showToast('Tiada gambar dalam Laporan Aktiviti semasa. Sila muat naik foto latar.', 'warning');
+        return;
+      }
+      state.posterAI.renderMode = 'overlay';
+      applyPosterBackgroundUrl(photos[0].src, `✅ Menggunakan foto laporan: "${photos[0].caption}"`);
+      showToast('Foto pertama daripada laporan digunakan sebagai latar poster!', 'success');
+    }
+
+    function clearPosterBgImage() {
+      applyPosterBackgroundUrl('', 'Poster ditetapkan semula.');
+      showToast('Poster ditetapkan semula.', 'info');
+    }
+
+    function extractInlineBase64FromDataUrl(dataUrl) {
+      if (!dataUrl || !dataUrl.startsWith('data:image/')) return null;
+      const match = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+      if (!match) return null;
+      return { mimeType: match[1], data: match[2] };
     }
 
     async function generateAIPosterVisual() {
       const btn = document.getElementById('btn-generate-ai-poster');
       const statusText = document.getElementById('poster-ai-status-text');
-      const bgImg = document.getElementById('poster-ai-bg-img');
-      const title = document.getElementById('poster-title-input')?.value || 'Girl Guides School Activity';
-      const styleChoice = document.getElementById('poster-ai-style')?.value || 'watercolor';
+      const title = (document.getElementById('poster-title-input')?.value || 'PERJUMPAAN PANDU PUTERI').trim();
+      const badge = (document.getElementById('poster-badge-input')?.value || 'PERJUMPAAN MINGGUAN').trim();
+      const dt = (document.getElementById('poster-datetime-input')?.value || '18 NOVEMBER 2026').trim();
+      const place = (document.getElementById('poster-place-input')?.value || 'DATARAN SMK ZAINAB 1').trim();
+      const hl = (document.getElementById('poster-highlight-input')?.value || 'KEHADIRAN WAJIB BAGI SEMUA AHLI').trim();
+      const uniformChoice = document.getElementById('poster-uniform-select')?.value || 'pandu_puteri';
+      const styleChoice = document.getElementById('poster-ai-style')?.value || 'school_cartoon';
       const ratio = document.getElementById('poster-ratio-select')?.value || '3:4';
 
-      const stylePromptMap = {
-        watercolor: 'soft aesthetic pastel watercolor botanical floral border, clean sky blue and lavender tones, gentle warm sunlight, elegant decorative background without any text or letters',
-        modern: 'clean modern minimalist editorial illustration with soft geometric ribbons, blooming flowers, sky blue and cream palette, high aesthetic background without any text or words',
-        scout: 'cheerful Malaysian girl guides outdoor nature camp illustration, tents, trees, flowers, starry sky, warm artistic illustration without any text or lettering'
+      const uniformDescMap = {
+        pandu_puteri: '4 cheerful Malaysian secondary school girls wearing neat white headscarves (tudung) and official Malaysian Girl Guides (Pandu Puteri) blue uniforms with trefoil scarf and badges',
+        baju_kurung: '4 cheerful Malaysian secondary school girls wearing neat white headscarves (tudung), white baju kurung tops, and light blue patterned kain sarung skirts holding books',
+        tshirt_unit: '4 cheerful Malaysian secondary school girls wearing neat white headscarves (tudung) and Girl Guides co-curricular t-shirts'
       };
 
-      const prompt = `Create an aesthetic poster background illustration for a high school Girl Guides (Pandu Puteri) event titled "${title}". Style: ${stylePromptMap[styleChoice] || stylePromptMap.watercolor}. Leave clean central space for text overlay. Strictly no text, no numbers, no watermarks.`;
+      const styleDescMap = {
+        school_cartoon: 'vibrant, clean 2D Malaysian educational vector-cartoon poster illustration, bright sky blue background with lush green trees, Malaysian secondary school building labeled "SMK ZAINAB" with a Malaysian flag on a pole, cute decorative stars, paper airplane, books, and speech bubbles',
+        watercolor: 'charming pastel watercolor and clean 2D editorial illustration with floral borders, Malaysian school setting, bright sky blue and cream tones',
+        scout: 'cheerful Malaysian Girl Guides camp and co-curricular 2D vector illustration with school building, trees, trefoil emblems, and bright sky'
+      };
+
+      const isFullAI = state.posterAI.renderMode === 'full_ai';
+      const prompt = isFullAI
+        ? `Design a complete, eye-catching Malaysian school event announcement poster in ${styleDescMap[styleChoice] || styleDescMap.school_cartoon}.
+LAYOUT & COMPOSITION:
+- Top left: Place the school crest/emblem cleanly.
+- Top & Upper Center: Bold, playful 3D-style Malay typography inside a white cloud-shaped badge with dashed blue border:
+  Header text: "SMK ZAINAB 1"
+  Main big title in bold blue and pink 3D letters: "${title.toUpperCase()}"
+  Yellow ribbon banner below title: "${badge.toUpperCase()}"
+- Center Vertical Info Card (rounded cream-white box with blue border and circular icons):
+  1. Calendar icon + "TARIKH / MASA": "${dt}"
+  2. Location pin icon + "LOKASI": "${place}"
+  3. Group/Check icon + "MAKLUMAT": "${hl}"
+- Bottom & Sides: ${uniformDescMap[uniformChoice] || uniformDescMap.pandu_puteri} standing happily on both sides gesturing toward the info card, plus a small bottom-left sticky-note quote box saying "Bersama kita aktif, bersatu kita cemerlang!".
+Ensure all Malay text is spelled accurately, crisp, and highly legible.`
+        : `Create an aesthetic poster background illustration in ${styleDescMap[styleChoice] || styleDescMap.school_cartoon} with ${uniformDescMap[uniformChoice] || uniformDescMap.pandu_puteri} at the bottom corners, leaving a clean open space in the middle for text overlay. Do not include any text or words.`;
 
       if (btn) {
         btn.disabled = true;
-        btn.textContent = '⏳ Menjana Visual AI...';
+        btn.textContent = '⏳ Menjana Poster AI...';
       }
-      if (statusText) statusText.textContent = 'Sedang menjana ilustrasi latar poster menggunakan Gemini AI...';
+      if (statusText) statusText.textContent = 'Sedang melukis poster penuh AI (watak, tipografi & susun atur sekolah)...';
 
-      const apiKey = '';
+      const userSavedKey = (document.getElementById('poster-gemini-api-key')?.value || localStorage.getItem('ppm_smkz1_gemini_key') || '').trim();
+      const apiKey = userSavedKey || '';
       const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
+
+      const parts = [{ text: prompt }];
+      const schoolInline = extractInlineBase64FromDataUrl(state.logos?.school);
+      const unitInline = extractInlineBase64FromDataUrl(state.logos?.unit);
+      if (isFullAI && schoolInline) {
+        parts.push({ inlineData: schoolInline });
+      }
+      if (isFullAI && unitInline) {
+        parts.push({ inlineData: unitInline });
+      }
+
       const payload = {
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        contents: [{ role: 'user', parts }],
         generationConfig: {
           responseModalities: ['IMAGE'],
           imageConfig: { aspectRatio: ratio }
@@ -3962,39 +4169,40 @@
       };
 
       let delay = 1000;
-      for (let attempt = 0; attempt < 4; attempt += 1) {
+      for (let attempt = 0; attempt < 3; attempt += 1) {
         try {
           const response = await fetch(apiUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
           });
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          if (!response.ok) {
+            const errJson = await response.json().catch(() => ({}));
+            throw new Error(errJson?.error?.message || `HTTP ${response.status}`);
+          }
           const result = await response.json();
           const part = result?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
           if (part && part.inlineData?.data) {
             const imageUrl = `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}`;
-            state.posterAI.bgImageUrl = imageUrl;
-            if (bgImg) {
-              bgImg.src = imageUrl;
-              bgImg.classList.remove('hidden');
-            }
-            if (statusText) statusText.textContent = '✅ Latar poster AI berjaya dijana! Anda boleh muat turun poster PNG sekarang.';
-            showToast('Latar poster AI berjaya dijana!', 'success');
+            applyPosterBackgroundUrl(imageUrl, '✅ Poster Ilustrasi AI berjaya dijana! Klik Muat Turun Poster (PNG) untuk simpan.');
+            showToast('Poster Ilustrasi AI berjaya dijana!', 'success');
             if (btn) {
               btn.disabled = false;
-              btn.textContent = '✨ Jana Latar Poster AI';
+              btn.textContent = '✨ Jana Poster Ilustrasi AI';
             }
             return;
           }
           throw new Error('Tiada data imej dikembalikan');
         } catch (err) {
-          if (attempt === 3) {
-            if (statusText) statusText.textContent = '⚠️ Penjanaan imej AI tidak tersedia buat masa ini, namun templat poster sedia dimuat turun.';
-            showToast('Templat poster sedia digunakan.', 'info');
+          if (attempt === 2) {
+            const needKeyHint = !apiKey
+              ? 'Masukkan Kunci API Gemini di atas (jika dibuka di luar Preview), atau tukar ke Mod Kad Teks + Foto Aktiviti.'
+              : `Ralat API (${err.message}). Sila semak Kunci API Gemini anda.`;
+            if (statusText) statusText.textContent = `⚠️ ${needKeyHint}`;
+            showToast('Perlu Kunci API Gemini jika dibuka di GitHub/luar Preview.', 'info');
             if (btn) {
               btn.disabled = false;
-              btn.textContent = '✨ Jana Latar Poster AI';
+              btn.textContent = '✨ Jana Poster Ilustrasi AI';
             }
             return;
           }
@@ -4005,6 +4213,18 @@
     }
 
     async function downloadPosterAsPNG() {
+      if (state.posterAI.renderMode === 'full_ai' && state.posterAI.bgImageUrl) {
+        const titleSlug = (document.getElementById('poster-title-input')?.value || 'Poster_Pandu_Puteri')
+          .replace(/[^a-zA-Z0-9]+/g, '_')
+          .slice(0, 32);
+        const link = document.createElement('a');
+        link.download = `${titleSlug}.png`;
+        link.href = state.posterAI.bgImageUrl;
+        link.click();
+        showToast('Poster ilustrasi penuh berjaya dimuat turun!', 'success');
+        return;
+      }
+
       const title = document.getElementById('poster-title-input')?.value || 'Aktiviti Pandu Puteri';
       const badge = document.getElementById('poster-badge-input')?.value || 'SOROTAN AKTIVITI UNIT';
       const dt = document.getElementById('poster-datetime-input')?.value || '-';
