@@ -601,7 +601,7 @@
               <thead>
                 <tr class="bg-royal-100 border-b border-royal-200 text-[11px] font-extrabold uppercase tracking-wider text-royal-900">
                   <th class="py-3.5 px-4 w-12">Bil</th>
-                  <th class="py-3.5 px-4">Nama Ahli (Klik Profil)</th>
+                  <th class="py-3.5 px-4">Nama Ahli</th>
                   <th class="py-3.5 px-4">Tingkatan</th>
                   <th class="py-3.5 px-4">Kumpulan Bunga</th>
                   <th class="py-3.5 px-4">Status Kehadiran</th>
@@ -615,734 +615,378 @@
         </div>
       </div>
 
-      <!-- SUB-VIEW B: JADUAL KOTAK 12 MINGGU & CETAK PDF -->
+      <!-- SUB-VIEW B: JADUAL 12 MINGGU & CETAK PDF -->
       <div id="att-12weeks-container" class="hidden space-y-5">
-        <div class="sky-soft-card rounded-3xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 no-print">
-          <div class="flex flex-wrap items-center gap-3">
-            <div>
-              <label for="att12-filter-patrol" class="block text-[11px] font-bold text-ink-700 mb-1">🌸 Kumpulan Bunga</label>
-              <select id="att12-filter-patrol" onchange="renderAttendance12WeeksTable()" class="rounded-2xl border border-royal-200 bg-white px-3 py-1.5 text-xs font-semibold">
-                <option value="Semua">Semua Kumpulan Bunga</option>
-              </select>
-            </div>
-            <div>
-              <label for="att12-filter-form" class="block text-[11px] font-bold text-ink-700 mb-1">🎓 Tingkatan</label>
-              <select id="att12-filter-form" onchange="renderAttendance12WeeksTable()" class="rounded-2xl border border-royal-200 bg-white px-3 py-1.5 text-xs font-semibold">
-                <option value="Semua">Semua Tingkatan</option>
-                <option value="Tingkatan 1">Tingkatan 1</option>
-                <option value="Tingkatan 2">Tingkatan 2</option>
-                <option value="Tingkatan 3">Tingkatan 3</option>
-                <option value="Tingkatan 4">Tingkatan 4</option>
-                <option value="Tingkatan 5">Tingkatan 5</option>
-              </select>
-            </div>
-            <div class="text-[11px] text-ink-600 bg-royal-50 px-3 py-2 rounded-2xl border border-royal-200">
-              💡 <strong>Tip:</strong> Klik kotak tarikh <strong>M1–M12</strong> untuk ubah tarikh, &amp; klik mana-mana petak untuk tukar tanda (<strong>✓</strong> / <strong>✗</strong> / <strong>B</strong>).
-            </div>
+        <div class="sky-soft-card rounded-3xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 no-print">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <select id="att12-filter-patrol" onchange="renderAttendance12WeeksTable()" class="rounded-2xl border border-royal-200 bg-white px-3.5 py-2 text-xs font-bold">
+              <option value="Semua">Semua Kumpulan Bunga</option>
+            </select>
+            <select id="att12-filter-form" onchange="renderAttendance12WeeksTable()" class="rounded-2xl border border-royal-200 bg-white px-3.5 py-2 text-xs font-bold">
+              <option value="Semua">Semua Tingkatan (1–5)</option>
+              <option value="Tingkatan 1">Tingkatan 1</option>
+              <option value="Tingkatan 2">Tingkatan 2</option>
+              <option value="Tingkatan 3">Tingkatan 3</option>
+              <option value="Tingkatan 4">Tingkatan 4</option>
+              <option value="Tingkatan 5">Tingkatan 5</option>
+            </select>
           </div>
-
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" onclick="sync12WeeksDatesFromWeeklyReports()" class="px-3.5 py-2 rounded-2xl bg-royal-100 hover:bg-royal-200 text-royal-900 text-xs font-bold cursor-pointer">
-              🗓️ Segerak Tarikh Mingguan
+              🔄 Segerak Tarikh M1–M12
             </button>
-            <button type="button" onclick="save12WeeksAttendance()" class="px-3.5 py-2 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white text-xs font-bold cursor-pointer">
+            <button type="button" onclick="save12WeeksAttendance()" class="px-3.5 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
               💾 Simpan Rekod
             </button>
             <button type="button" onclick="printAttendance12WeeksPDF()" class="px-4 py-2 rounded-2xl bg-royal-900 hover:bg-royal-700 text-white text-xs font-bold cursor-pointer">
-              🖨️ Cetak / Simpan PDF 12 Minggu
+              🖨️ Cetak PDF 12 Minggu
             </button>
           </div>
         </div>
 
-        <div id="printable-att12-container" class="report-sheet rounded-3xl p-4 sm:p-6 space-y-4">
+        <div id="printable-att12-container" class="report-sheet rounded-3xl p-4 sm:p-6 space-y-4 overflow-x-auto">
           <div class="flex items-center justify-between gap-3 pb-3 border-b-2 border-slate-900">
-            <img
-              id="att12-school-logo"
-              src="https://placehold.co/96x96/EAF3FC/1E3A8A?text=SMKZ1"
-              alt="Logo SMK Zainab 1"
-              onerror="this.onerror=null;this.src='https://placehold.co/96x96/EAF3FC/1E3A8A?text=SMKZ1';"
-              class="w-14 h-14 rounded-2xl object-cover border border-slate-300 shrink-0"
-            />
+            <img id="att12-school-logo" src="https://placehold.co/96x96/E0F2FE/0C4A6E?text=SMKZ1" alt="Logo SMK Zainab 1" class="w-12 h-12 rounded-2xl object-cover border border-slate-300 shrink-0" />
             <div class="text-center flex-1">
-              <p class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-slate-700">
-                Persatuan Pandu Puteri Malaysia • Sekolah Menengah Kebangsaan Zainab 1
-              </p>
-              <h3 class="text-sm sm:text-lg font-black text-slate-950 uppercase tracking-wide mt-0.5">
-                REKOD KEHADIRAN PERJUMPAAN MINGGUAN (12 MINGGU)
-              </h3>
-              <p id="att12-subtitle-filter" class="text-[11px] font-semibold text-slate-600 mt-0.5">
-                Semua Kumpulan Bunga • Semua Tingkatan
-              </p>
+              <p class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Persatuan Pandu Puteri Malaysia • SMK Zainab 1</p>
+              <h3 class="text-sm sm:text-base font-black text-slate-950 uppercase mt-0.5">REKOD KEHADIRAN PERJUMPAAN MINGGUAN (12 MINGGU)</h3>
+              <p id="att12-subtitle-filter" class="text-[11px] font-semibold text-slate-600 mt-0.5">Semua Kumpulan Bunga • Semua Tingkatan</p>
             </div>
-            <img
-              id="att12-unit-logo"
-              src="https://placehold.co/96x96/FFFBF2/2563EB?text=PPM"
-              alt="Logo Pandu Puteri"
-              onerror="this.onerror=null;this.src='https://placehold.co/96x96/FFFBF2/2563EB?text=PPM';"
-              class="w-14 h-14 rounded-2xl object-cover border border-slate-300 shrink-0"
-            />
+            <img id="att12-unit-logo" src="https://placehold.co/96x96/FFFBEB/0284C7?text=PPM" alt="Logo Pandu Puteri" class="w-12 h-12 rounded-2xl object-cover border border-slate-300 shrink-0" />
           </div>
 
-          <div class="overflow-x-auto">
-            <table class="report-table w-full text-[11px] sm:text-xs border-collapse">
-              <thead>
-                <tr class="bg-slate-100 text-slate-950 font-extrabold text-center">
-                  <th rowspan="2" class="px-2 py-2 w-8">Bil</th>
-                  <th rowspan="2" class="px-2.5 py-2 text-left min-w-[165px]">Nama Ahli</th>
-                  <th rowspan="2" class="px-2 py-2 w-20">Tingkatan</th>
-                  <th rowspan="2" class="px-2 py-2 w-24">Kumpulan</th>
-                  <th colspan="12" class="px-2 py-1.5 bg-royal-100/80">Minggu Perjumpaan &amp; Tarikh (Boleh Diedit)</th>
-                  <th rowspan="2" class="px-2 py-2 w-14">Jumlah</th>
-                  <th rowspan="2" class="px-2 py-2 w-12">%</th>
-                </tr>
-                <tr id="att12-weeks-header-row" class="bg-slate-50 text-slate-900 font-bold text-center"></tr>
-              </thead>
-              <tbody id="att12-table-body"></tbody>
-            </table>
-          </div>
+          <p class="text-[11px] text-slate-600 no-print">💡 Tip: Klik pada mana-mana sel <strong>M1–M12</strong> untuk menukar status (<strong>✓</strong> Hadir, <strong>✗</strong> Tidak Hadir, <strong>B</strong> Bersebab).</p>
 
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-3 text-xs text-slate-800">
-            <div class="space-y-1">
-              <p class="font-extrabold">Petunjuk Kehadiran:</p>
-              <div class="flex flex-wrap gap-3 text-[11px] font-semibold">
-                <span><strong class="text-emerald-700 text-sm">✓</strong> = Hadir</span>
-                <span><strong class="text-red-700 text-sm">✗</strong> = Tidak Hadir</span>
-                <span><strong class="text-amber-700 text-sm">B</strong> = Bersetuju Bersebab</span>
-                <span><strong>-</strong> = Belum Direkod</span>
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-8 pt-2">
-              <div>
-                <p class="font-bold">Disediakan oleh:</p>
-                <div class="mt-7 border-b border-dotted border-slate-900 w-44"></div>
-                <p class="text-[11px] text-slate-600 mt-0.5">Setiausaha Pandu Puteri</p>
-              </div>
-              <div>
-                <p class="font-bold">Disahkan oleh:</p>
-                <div class="mt-7 border-b border-dotted border-slate-900 w-44"></div>
-                <p class="text-[11px] text-slate-600 mt-0.5">Guru Penasihat Pandu Puteri</p>
-              </div>
-            </div>
-          </div>
+          <table class="report-table w-full text-xs border-collapse">
+            <thead>
+              <tr class="bg-slate-100">
+                <th rowspan="2" class="px-2 py-1.5 w-8 text-center">Bil</th>
+                <th rowspan="2" class="px-2.5 py-1.5 text-left min-w-[170px]">Nama Ahli</th>
+                <th rowspan="2" class="px-2 py-1.5 text-center w-12">Ting.</th>
+                <th rowspan="2" class="px-2 py-1.5 text-center w-20">Bunga</th>
+                <th colspan="12" class="px-2 py-1 text-center font-extrabold">Perjumpaan Minggu Ke (1 – 12)</th>
+                <th rowspan="2" class="px-2 py-1.5 text-center w-14">Jum.</th>
+                <th rowspan="2" class="px-2 py-1.5 text-center w-12">%</th>
+              </tr>
+              <tr id="att12-weeks-header-row" class="bg-slate-50"></tr>
+            </thead>
+            <tbody id="att12-table-body"></tbody>
+          </table>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 3: LAPORAN AKTIVITI, MINGGUAN (1-12), ARKIB & POSTER MEDIA AI   -->
+    <!-- TAB 3: LAPORAN AKTIVITI, MINGGUAN (1-12) & PINTASAN GEMINI          -->
     <!-- =================================================================== -->
     <section id="view-report" class="tab-view hidden space-y-6">
       <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-        <!-- Form Column (5 cols) -->
-        <div class="xl:col-span-5 blue-cream-card rounded-3xl p-5 sm:p-6 space-y-3.5 no-print">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-royal-200 pb-3">
-            <div>
-              <h2 class="font-display text-lg font-bold text-ink-900">📝 Borang Laporan &amp; Poster</h2>
-              <p class="text-xs text-ink-500">Jana laporan rasmi, laporan mingguan (1–12), atau poster hebahan AI</p>
+        <!-- Form & Gemini Shortcut Column (5 cols) -->
+        <div class="xl:col-span-5 space-y-5 no-print">
+          <div class="blue-cream-card rounded-3xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-royal-200 pb-3">
+              <div>
+                <h2 class="font-display text-base font-bold text-ink-900">📝 Penyunting Laporan</h2>
+                <p class="text-[11px] text-ink-500">Pilih templat laporan aktiviti atau laporan mingguan 1–12</p>
+              </div>
+              <div class="inline-flex rounded-2xl bg-white p-1 border border-royal-200 text-xs">
+                <button type="button" id="tpl-btn-activity" onclick="setReportTemplateType('activity')" class="px-3 py-2 rounded-xl font-bold transition-all cursor-pointer bg-royal-600 text-white">
+                  📋 Aktiviti
+                </button>
+                <button type="button" id="tpl-btn-weekly" onclick="setReportTemplateType('weekly')" class="px-3 py-2 rounded-xl font-bold transition-all cursor-pointer bg-royal-50 text-ink-700 hover:bg-royal-100">
+                  🗓️ Mingguan 1–12
+                </button>
+              </div>
             </div>
-            <button type="button" onclick="loadSamplePanduReport()" class="px-3 py-1.5 rounded-2xl bg-royal-100 hover:bg-royal-200 text-royal-900 text-xs font-bold cursor-pointer">
-              ✨ Isi Contoh
+
+            <!-- FORM A: LAPORAN AKTIVITI UMUM -->
+            <form id="report-editor-form" onsubmit="event.preventDefault(); saveActivityReport();" class="space-y-3 text-xs">
+              <div class="flex justify-end">
+                <button type="button" onclick="loadSamplePanduReport()" class="px-3 py-1 rounded-xl bg-royal-100 hover:bg-royal-200 text-royal-900 font-bold cursor-pointer">
+                  ✨ Muat Contoh Laporan
+                </button>
+              </div>
+              <div>
+                <label for="rf-program" class="block font-bold text-ink-700 mb-1">Nama Program / Aktiviti</label>
+                <input type="text" id="rf-program" oninput="refreshReportAndPoster()" class="w-full rounded-xl border border-royal-200 bg-white px-3 py-2 text-sm font-semibold" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label for="rf-tarikh" class="block font-bold text-ink-700 mb-1">Tarikh &amp; Masa</label>
+                  <input type="text" id="rf-tarikh" oninput="refreshReportAndPoster()" class="w-full rounded-xl border border-royal-200 bg-white px-3 py-2" />
+                </div>
+                <div>
+                  <label for="rf-tempat" class="block font-bold text-ink-700 mb-1">Tempat</label>
+                  <input type="text" id="rf-tempat" oninput="refreshReportAndPoster()" class="w-full rounded-xl border border-royal-200 bg-white px-3 py-2" />
+                </div>
+              </div>
+              <div>
+                <label for="rf-anjuran" class="block font-bold text-ink-700 mb-1">Anjuran</label>
+                <input type="text" id="rf-anjuran" oninput="refreshReportAndPoster()" class="w-full rounded-xl border border-royal-200 bg-white px-3 py-2" />
+              </div>
+              <div>
+                <label for="rf-objektif" class="block font-bold text-ink-700 mb-1">Objektif</label>
+                <textarea id="rf-objektif" rows="2" oninput="refreshReportAndPoster()" class="w-full rounded-xl border border-royal-200 bg-white p-2.5"></textarea>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label for="rf-guru" class="block font-bold text-ink-700 mb-1">Guru Pengiring</label>
+                  <input type="text" id="rf-guru" oninput="refreshReportAndPoster()" class="w-full rounded-xl border border-royal-200 bg-white px-3 py-2" />
+                </div>
+                <div>
+                  <label for="rf-peserta" class="block font-bold text-ink-700 mb-1">Peserta</label>
+                  <input type="text" id="rf-peserta" oninput="refreshReportAndPoster()" class="w-full rounded-xl border border-royal-200 bg-white px-3 py-2" />
+                </div>
+              </div>
+              <div>
+                <label for="rf-tentatif" class="block font-bold text-ink-700 mb-1">Tentatif Program</label>
+                <textarea id="rf-tentatif" rows="2" oninput="refreshReportAndPoster()" class="w-full rounded-xl border border-royal-200 bg-white p-2.5"></textarea>
+              </div>
+              <div>
+                <label for="rf-pencapaian" class="block font-bold text-ink-700 mb-1">Pencapaian / Impak</label>
+                <textarea id="rf-pencapaian" rows="2" oninput="refreshReportAndPoster()" class="w-full rounded-xl border border-royal-200 bg-white p-2.5"></textarea>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label for="rf-disediakan" class="block font-bold text-ink-700 mb-1">Disediakan oleh</label>
+                  <input type="text" id="rf-disediakan" oninput="refreshReportAndPoster()" class="w-full rounded-xl border border-royal-200 bg-white px-3 py-2" />
+                </div>
+                <div>
+                  <label for="rf-disemak" class="block font-bold text-ink-700 mb-1">Disemak oleh</label>
+                  <input type="text" id="rf-disemak" oninput="refreshReportAndPoster()" class="w-full rounded-xl border border-royal-200 bg-white px-3 py-2" />
+                </div>
+              </div>
+              <div class="space-y-2 pt-1">
+                <div class="flex items-center justify-between">
+                  <label class="font-bold text-ink-700">📸 Laporan Bergambar</label>
+                  <button type="button" onclick="addPresetActivityPhoto()" class="px-2.5 py-1 rounded-xl bg-royal-100 text-royal-900 font-bold cursor-pointer">+ Gambar Contoh</button>
+                </div>
+                <input type="file" accept="image/*" multiple onchange="handleActivityPhotosUpload(event)" class="block w-full text-xs text-ink-700 cursor-pointer" />
+                <div id="rf-photo-list" class="flex flex-wrap gap-1.5"></div>
+              </div>
+              <button type="submit" class="w-full px-4 py-2.5 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
+                💾 Jana &amp; Simpan ke Sejarah Laporan
+              </button>
+            </form>
+
+            <!-- FORM B: LAPORAN AKTIVITI MINGGUAN (1-12) -->
+            <form id="weekly-report-form" onsubmit="event.preventDefault(); saveWeeklyReportToHistory();" class="hidden space-y-3 text-xs">
+              <div id="weekly-week-selector-wrap">
+                <label for="wf-week-select" class="block font-bold text-ink-700 mb-1">Pilih Minggu Perjumpaan (1 – 12)</label>
+                <select id="wf-week-select" onchange="onWeeklyWeekChange()" class="w-full rounded-xl border border-royal-200 bg-white px-3 py-2 text-sm font-bold text-royal-900"></select>
+              </div>
+              <div>
+                <label for="wf-advisors" class="block font-bold text-ink-700 mb-1">Senarai Guru Penasihat (Satu baris satu nama)</label>
+                <textarea id="wf-advisors" rows="3" oninput="refreshWeeklyReportPreview()" class="w-full rounded-xl border border-royal-200 bg-white p-2.5"></textarea>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label for="wf-secretary" class="block font-bold text-ink-700 mb-1">Setiausaha</label>
+                  <input type="text" id="wf-secretary" oninput="refreshWeeklyReportPreview()" class="w-full rounded-xl border border-royal-200 bg-white px-3 py-2" />
+                </div>
+                <div>
+                  <label for="wf-attendance" class="block font-bold text-ink-700 mb-1">Jumlah Kehadiran</label>
+                  <input type="text" id="wf-attendance" oninput="refreshWeeklyReportPreview()" class="w-full rounded-xl border border-royal-200 bg-white px-3 py-2" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label for="wf-datetime" class="block font-bold text-ink-700 mb-1">Tarikh / Hari / Masa</label>
+                  <input type="text" id="wf-datetime" oninput="refreshWeeklyReportPreview()" class="w-full rounded-xl border border-royal-200 bg-white px-3 py-2" />
+                </div>
+                <div>
+                  <label for="wf-place" class="block font-bold text-ink-700 mb-1">Tempat</label>
+                  <input type="text" id="wf-place" oninput="refreshWeeklyReportPreview()" class="w-full rounded-xl border border-royal-200 bg-white px-3 py-2" />
+                </div>
+              </div>
+              <div>
+                <label for="wf-activity" class="block font-bold text-ink-700 mb-1">Laporan Kegiatan</label>
+                <textarea id="wf-activity" rows="2" oninput="refreshWeeklyReportPreview()" class="w-full rounded-xl border border-royal-200 bg-white p-2.5"></textarea>
+              </div>
+              <div>
+                <label for="wf-kbat" class="block font-bold text-ink-700 mb-1">KBAT Kokurikulum</label>
+                <textarea id="wf-kbat" rows="2" oninput="refreshWeeklyReportPreview()" class="w-full rounded-xl border border-royal-200 bg-white p-2.5"></textarea>
+              </div>
+              <div>
+                <label for="wf-other" class="block font-bold text-ink-700 mb-1">Hal-Hal Lain</label>
+                <textarea id="wf-other" rows="2" oninput="refreshWeeklyReportPreview()" class="w-full rounded-xl border border-royal-200 bg-white p-2.5"></textarea>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label for="wf-sig-sec" class="block font-bold text-ink-700 mb-1">Tandatangan Setiausaha</label>
+                  <input type="text" id="wf-sig-sec" oninput="refreshWeeklyReportPreview()" class="w-full rounded-xl border border-royal-200 bg-white px-2.5 py-1.5" />
+                </div>
+                <div>
+                  <label for="wf-sig-chair" class="block font-bold text-ink-700 mb-1">Tandatangan Pengerusi</label>
+                  <input type="text" id="wf-sig-chair" oninput="refreshWeeklyReportPreview()" class="w-full rounded-xl border border-royal-200 bg-white px-2.5 py-1.5" />
+                </div>
+                <div>
+                  <label for="wf-sig-adv" class="block font-bold text-ink-700 mb-1">Tandatangan Guru Penasihat</label>
+                  <input type="text" id="wf-sig-adv" oninput="refreshWeeklyReportPreview()" class="w-full rounded-xl border border-royal-200 bg-white px-2.5 py-1.5" />
+                </div>
+                <div>
+                  <label for="wf-sig-pk" class="block font-bold text-ink-700 mb-1">Tandatangan PK Kokurikulum</label>
+                  <input type="text" id="wf-sig-pk" oninput="refreshWeeklyReportPreview()" class="w-full rounded-xl border border-royal-200 bg-white px-2.5 py-1.5" />
+                </div>
+              </div>
+              <button type="submit" class="w-full px-4 py-2.5 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
+                💾 Simpan Mingguan ke Sejarah Laporan
+              </button>
+            </form>
+          </div>
+
+          <!-- PINTASAN JANA POSTER DI GEMINI (DWI-LAPISAN SALIN PROMPT + PRATONTON) -->
+          <div class="sky-soft-card rounded-3xl p-5 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="font-display text-base font-bold text-ink-900">🍌 Jana Poster Cantik di Gemini</h3>
+                <p class="text-xs text-ink-500">Prompt automatik diisi mengikut laporan semasa — cuma tekan Paste (Ctrl+V) di Gemini!</p>
+              </div>
+              <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full cream-accent-badge shrink-0">100% Percuma</span>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="copyPromptAndOpenGemini()" class="flex-1 px-4 py-2.5 rounded-2xl bg-royal-900 hover:bg-royal-700 text-white text-xs font-bold cursor-pointer">
+                🍌 Salin Prompt &amp; Buka Gemini
+              </button>
+              <button type="button" onclick="copyPosterPromptOnly()" class="px-3.5 py-2.5 rounded-2xl bg-royal-100 hover:bg-royal-200 text-royal-900 text-xs font-bold cursor-pointer">
+                📋 Salin Sahaja
+              </button>
+            </div>
+
+            <div>
+              <label for="gemini-prompt-preview" class="block text-[11px] font-bold text-ink-700 mb-1">Pratonton Teks Prompt Poster (Dikemas kini automatik):</label>
+              <textarea id="gemini-prompt-preview" rows="5" readonly class="w-full rounded-2xl border border-royal-200 bg-royal-50/60 p-2.5 text-[11px] text-ink-800 leading-relaxed focus:outline-none"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preview & History Column (7 cols) -->
+        <div class="xl:col-span-7 space-y-4">
+          <div class="sky-soft-card rounded-3xl p-4 flex flex-wrap items-center justify-between gap-2 no-print">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="rep-disp-btn-official" onclick="setReportDisplayMode('official')" class="px-3.5 py-2 rounded-2xl text-xs font-bold bg-royal-600 text-white cursor-pointer">
+                📄 Pratonton Borang Rasmi
+              </button>
+              <button type="button" id="rep-disp-btn-history" onclick="setReportDisplayMode('history')" class="px-3.5 py-2 rounded-2xl text-xs font-bold bg-white text-ink-700 border border-royal-200 cursor-pointer">
+                🗂️ Sejarah Laporan (<span id="saved-reports-count-badge">2</span>)
+              </button>
+            </div>
+            <button type="button" onclick="printActiveReportMode()" class="px-3.5 py-2 rounded-2xl bg-royal-900 hover:bg-royal-700 text-white text-xs font-bold cursor-pointer">
+              🖨️ Cetak / PDF
             </button>
           </div>
 
-          <!-- Template Type Switcher -->
-          <div class="rounded-2xl bg-white border border-royal-200 p-3 space-y-2.5 text-xs">
-            <label class="block font-extrabold uppercase tracking-wider text-royal-900">📑 Jenis Templat</label>
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" id="tpl-btn-activity" onclick="setReportTemplateType('activity')" class="px-3 py-2 rounded-xl font-bold transition-all cursor-pointer">
-                📋 Laporan Aktiviti Umum
-              </button>
-              <button type="button" id="tpl-btn-weekly" onclick="setReportTemplateType('weekly')" class="px-3 py-2 rounded-xl font-bold transition-all cursor-pointer">
-                🗓️ Perjumpaan Mingguan (1–12)
-              </button>
-            </div>
-
-            <div id="weekly-week-selector-wrap" class="hidden pt-1">
-              <label for="wf-week-select" class="block font-bold text-ink-700 mb-1">Pilih Minggu Perjumpaan (Minggu 1 – 12)</label>
-              <select id="wf-week-select" onchange="onWeeklyWeekChange()" class="w-full rounded-xl border border-royal-200 bg-royal-50 px-3 py-2 text-xs sm:text-sm font-bold text-royal-900"></select>
-            </div>
-          </div>
-
-          <!-- FORM A: LAPORAN AKTIVITI UMUM -->
-          <form id="report-editor-form" onsubmit="event.preventDefault(); saveActivityReport();" class="space-y-3 text-sm">
-            <div>
-              <label for="rf-program" class="block text-xs font-bold text-ink-700 mb-1">Nama Program</label>
-              <input type="text" id="rf-program" oninput="refreshReportAndPoster()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-royal-600" />
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="rf-tarikh" class="block text-xs font-bold text-ink-700 mb-1">Tarikh</label>
-                <input type="text" id="rf-tarikh" oninput="refreshReportAndPoster()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-royal-600" />
-              </div>
-              <div>
-                <label for="rf-tempat" class="block text-xs font-bold text-ink-700 mb-1">Tempat</label>
-                <input type="text" id="rf-tempat" oninput="refreshReportAndPoster()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-royal-600" />
-              </div>
-            </div>
-
-            <div>
-              <label for="rf-anjuran" class="block text-xs font-bold text-ink-700 mb-1">Anjuran</label>
-              <input type="text" id="rf-anjuran" oninput="refreshReportAndPoster()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-royal-600" />
-            </div>
-
-            <div>
-              <label for="rf-objektif" class="block text-xs font-bold text-ink-700 mb-1">Objektif</label>
-              <textarea id="rf-objektif" rows="2" oninput="refreshReportAndPoster()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-royal-600"></textarea>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="rf-guru" class="block text-xs font-bold text-ink-700 mb-1">Guru Pengiring</label>
-                <input type="text" id="rf-guru" oninput="refreshReportAndPoster()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-royal-600" />
-              </div>
-              <div>
-                <label for="rf-peserta" class="block text-xs font-bold text-ink-700 mb-1">Peserta</label>
-                <input type="text" id="rf-peserta" oninput="refreshReportAndPoster()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-royal-600" />
-              </div>
-            </div>
-
-            <div>
-              <label for="rf-tentatif" class="block text-xs font-bold text-ink-700 mb-1">Tentatif</label>
-              <textarea id="rf-tentatif" rows="2" oninput="refreshReportAndPoster()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-royal-600"></textarea>
-            </div>
-
-            <div>
-              <label for="rf-pencapaian" class="block text-xs font-bold text-ink-700 mb-1">Pencapaian</label>
-              <textarea id="rf-pencapaian" rows="2" oninput="refreshReportAndPoster()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-royal-600"></textarea>
-            </div>
-
-            <div class="rounded-2xl bg-white border border-royal-200 p-3.5 space-y-2">
-              <div class="flex items-center justify-between">
-                <label for="rf-photos" class="text-xs font-bold text-royal-900">📸 Laporan Bergambar</label>
-                <button type="button" onclick="addPresetActivityPhoto()" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-royal-100 border border-royal-200 text-royal-900 hover:bg-royal-200 cursor-pointer">
-                  + Foto Contoh
-                </button>
-              </div>
-              <input type="file" id="rf-photos" accept="image/*" multiple onchange="handleActivityPhotosUpload(event)" class="block w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-royal-600 file:text-white hover:file:bg-royal-700 cursor-pointer" />
-              <div id="rf-photo-list" class="flex flex-wrap gap-1.5 pt-1"></div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="rf-disediakan" class="block text-xs font-bold text-ink-700 mb-1">Disediakan oleh</label>
-                <input type="text" id="rf-disediakan" oninput="refreshReportAndPoster()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-1.5 text-sm" />
-              </div>
-              <div>
-                <label for="rf-disemak" class="block text-xs font-bold text-ink-700 mb-1">Disemak oleh</label>
-                <input type="text" id="rf-disemak" oninput="refreshReportAndPoster()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-1.5 text-sm" />
-              </div>
-            </div>
-
-            <div class="pt-2 flex flex-wrap gap-2">
-              <button type="submit" class="flex-1 min-w-[140px] px-4 py-2.5 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
-                💾 Jana &amp; Simpan ke Sejarah
-              </button>
-              <button type="button" onclick="printActiveReportMode()" class="flex-1 min-w-[140px] px-4 py-2.5 rounded-2xl bg-royal-900 hover:bg-royal-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
-                🖨️ Cetak / Simpan PDF
-              </button>
-            </div>
-          </form>
-
-          <!-- FORM B: LAPORAN AKTIVITI MINGGUAN (MINGGU 1 - 12) -->
-          <form id="weekly-report-form" onsubmit="event.preventDefault(); saveWeeklyReportToHistory();" class="hidden space-y-3 text-sm">
-            <div>
-              <label for="wf-advisors" class="block text-xs font-bold text-ink-700 mb-1">Guru Penasihat Bertugas (Satu baris satu nama)</label>
-              <textarea id="wf-advisors" rows="4" oninput="refreshWeeklyReportPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-xs"></textarea>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="wf-secretary" class="block text-xs font-bold text-ink-700 mb-1">Setiausaha</label>
-                <input type="text" id="wf-secretary" oninput="refreshWeeklyReportPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-sm" />
-              </div>
-              <div>
-                <label for="wf-datetime" class="block text-xs font-bold text-ink-700 mb-1">Tarikh / Hari / Masa</label>
-                <input type="text" id="wf-datetime" oninput="refreshWeeklyReportPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-sm" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="wf-place" class="block text-xs font-bold text-ink-700 mb-1">Tempat</label>
-                <input type="text" id="wf-place" oninput="refreshWeeklyReportPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-sm" />
-              </div>
-              <div>
-                <label for="wf-attendance" class="block text-xs font-bold text-ink-700 mb-1">Jumlah Kehadiran</label>
-                <input type="text" id="wf-attendance" oninput="refreshWeeklyReportPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-sm" />
-              </div>
-            </div>
-
-            <div>
-              <label for="wf-activity" class="block text-xs font-bold text-ink-700 mb-1">Laporan Kegiatan</label>
-              <textarea id="wf-activity" rows="2" oninput="refreshWeeklyReportPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-sm"></textarea>
-            </div>
-
-            <div>
-              <label for="wf-kbat" class="block text-xs font-bold text-ink-700 mb-1">KBat Kokurikulum Semasa Aktiviti</label>
-              <textarea id="wf-kbat" rows="2" oninput="refreshWeeklyReportPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-sm"></textarea>
-            </div>
-
-            <div>
-              <label for="wf-other" class="block text-xs font-bold text-ink-700 mb-1">Hal-Hal Lain</label>
-              <textarea id="wf-other" rows="2" oninput="refreshWeeklyReportPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-sm"></textarea>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="wf-sig-sec" class="block text-xs font-bold text-ink-700 mb-1">Disediakan oleh (Setiausaha)</label>
-                <input type="text" id="wf-sig-sec" oninput="refreshWeeklyReportPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-1.5 text-xs" />
-              </div>
-              <div>
-                <label for="wf-sig-chair" class="block text-xs font-bold text-ink-700 mb-1">Disemak oleh (Pengerusi)</label>
-                <input type="text" id="wf-sig-chair" oninput="refreshWeeklyReportPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-1.5 text-xs" />
-              </div>
-              <div>
-                <label for="wf-sig-adv" class="block text-xs font-bold text-ink-700 mb-1">Disemak oleh (Guru Penasihat)</label>
-                <input type="text" id="wf-sig-adv" oninput="refreshWeeklyReportPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-1.5 text-xs" />
-              </div>
-              <div>
-                <label for="wf-sig-pk" class="block text-xs font-bold text-ink-700 mb-1">Disahkan oleh (PK Kokurikulum)</label>
-                <input type="text" id="wf-sig-pk" oninput="refreshWeeklyReportPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-1.5 text-xs" />
-              </div>
-            </div>
-
-            <div class="pt-2 flex flex-wrap gap-2">
-              <button type="submit" class="flex-1 min-w-[140px] px-4 py-2.5 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
-                💾 Simpan Mingguan ke Sejarah
-              </button>
-              <button type="button" onclick="printActiveReportMode()" class="flex-1 min-w-[140px] px-4 py-2.5 rounded-2xl bg-royal-900 hover:bg-royal-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
-                🖨️ Cetak / Simpan PDF
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <!-- Preview Column: Official Report vs Saved Reports History vs Poster Media AI (7 cols) -->
-        <div class="xl:col-span-7 space-y-4">
-          <div class="sky-soft-card rounded-3xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 no-print">
-            <div>
-              <span class="text-xs font-extrabold text-royal-900">📂 Paparan Borang, Arkib &amp; Poster Media AI</span>
-              <p class="text-xs text-ink-500">Pilih borang laporan rasmi, urus arkib laporan, atau jana poster media sosial AI</p>
-            </div>
-            <div class="inline-flex flex-wrap rounded-2xl bg-royal-100 p-1 border border-royal-200 gap-1">
-              <button
-                type="button"
-                id="mode-btn-official"
-                onclick="setReportDisplayMode('official')"
-                class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer"
-              >
-                📄 Borang Laporan
-              </button>
-              <button
-                type="button"
-                id="mode-btn-history"
-                onclick="setReportDisplayMode('history')"
-                class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5"
-              >
-                🗂️ Sejarah Laporan
-                <span id="saved-reports-count-badge" class="px-1.5 py-0.2 rounded-full bg-white text-royal-900 text-[10px] font-extrabold border border-royal-200">0</span>
-              </button>
-              <button
-                type="button"
-                id="mode-btn-poster"
-                onclick="setReportDisplayMode('poster')"
-                class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1"
-              >
-                🎨 Poster Media AI
-              </button>
-            </div>
-          </div>
-
-          <!-- MODE A: PRINTABLE REPORT SHEET -->
-          <div id="printable-report-container" class="report-sheet rounded-3xl p-5 sm:p-8">
-            <div id="sheet-activity-view">
-              <div class="flex items-center justify-between gap-3 pb-3 border-b-2 border-ink-900">
-                <img id="rep-school-logo" src="https://placehold.co/96x96/EAF3FC/1E3A8A?text=SMKZ1" alt="Logo SMK Zainab 1" onerror="this.onerror=null;this.src='https://placehold.co/96x96/EAF3FC/1E3A8A?text=SMKZ1';" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-slate-300 shrink-0" />
+          <!-- OFFICIAL REPORT PRINTABLE SHEET -->
+          <div id="printable-report-container" class="report-sheet rounded-3xl p-5 sm:p-8 space-y-5">
+            <!-- SHEET A: LAPORAN AKTIVITI UMUM -->
+            <div id="sheet-activity-view" class="space-y-4">
+              <div class="flex items-center justify-between gap-3 pb-3 border-b-2 border-slate-900">
+                <img id="rep-school-logo" src="https://placehold.co/96x96/E0F2FE/0C4A6E?text=SMKZ1" alt="Logo SMK Zainab 1" class="w-14 h-14 rounded-2xl object-cover border border-slate-300 shrink-0" />
                 <div class="text-center flex-1">
-                  <p class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-royal-900">Persatuan Pandu Puteri Malaysia</p>
-                  <h3 class="text-sm sm:text-lg font-extrabold text-ink-900 mt-0.5">SEKOLAH MENENGAH KEBANGSAAN ZAINAB 1</h3>
-                  <p class="text-[10px] sm:text-xs font-semibold text-ink-700 mt-0.5">Laporan Aktiviti Badan Beruniform</p>
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Persatuan Pandu Puteri Malaysia • SMK Zainab 1</p>
+                  <h3 class="text-base sm:text-lg font-black text-slate-950 uppercase tracking-wide mt-0.5">LAPORAN AKTIVITI KOKURIKULUM</h3>
                 </div>
-                <img id="rep-unit-logo" src="https://placehold.co/96x96/FFFBF2/2563EB?text=PPM" alt="Logo Pandu Puteri" onerror="this.onerror=null;this.src='https://placehold.co/96x96/FFFBF2/2563EB?text=PPM';" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-slate-300 shrink-0" />
-              </div>
-
-              <div class="my-4 py-2 bg-royal-100/80 border border-ink-900 text-center">
-                <h4 class="text-sm sm:text-base font-extrabold tracking-widest text-ink-900 uppercase">LAPORAN AKTIVITI</h4>
+                <img id="rep-unit-logo" src="https://placehold.co/96x96/FFFBEB/0284C7?text=PPM" alt="Logo Pandu Puteri" class="w-14 h-14 rounded-2xl object-cover border border-slate-300 shrink-0" />
               </div>
 
               <table class="report-table w-full text-xs sm:text-sm border-collapse">
                 <tbody>
-                  <tr><td class="w-40 sm:w-48 font-bold px-3 py-2 bg-cream-100/70">NAMA PROGRAM</td><td id="out-program" class="px-3 py-2 font-semibold text-ink-900"></td></tr>
-                  <tr><td class="font-bold px-3 py-2 bg-cream-100/70">TARIKH</td><td id="out-tarikh" class="px-3 py-2"></td></tr>
-                  <tr><td class="font-bold px-3 py-2 bg-cream-100/70">TEMPAT</td><td id="out-tempat" class="px-3 py-2"></td></tr>
-                  <tr><td class="font-bold px-3 py-2 bg-cream-100/70">ANJURAN</td><td id="out-anjuran" class="px-3 py-2"></td></tr>
-                  <tr><td class="font-bold px-3 py-2 bg-cream-100/70">OBJEKTIF</td><td id="out-objektif" class="px-3 py-2 whitespace-pre-line"></td></tr>
-                  <tr><td class="font-bold px-3 py-2 bg-cream-100/70">GURU PENGIRING</td><td id="out-guru" class="px-3 py-2"></td></tr>
-                  <tr><td class="font-bold px-3 py-2 bg-cream-100/70">PESERTA</td><td id="out-peserta" class="px-3 py-2"></td></tr>
-                  <tr><td class="font-bold px-3 py-2 bg-cream-100/70">TENTATIF</td><td id="out-tentatif" class="px-3 py-2 whitespace-pre-line"></td></tr>
-                  <tr><td class="font-bold px-3 py-2 bg-cream-100/70">PENCAPAIAN</td><td id="out-pencapaian" class="px-3 py-2 whitespace-pre-line"></td></tr>
-                  <tr>
-                    <td class="font-bold px-3 py-2 bg-cream-100/70">LAPORAN BERGAMBAR</td>
-                    <td class="px-3 py-2"><div id="out-photo-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div></td>
-                  </tr>
+                  <tr><th class="px-3 py-2 text-left bg-slate-100 w-36 font-bold">Nama Program</th><td id="out-program" class="px-3 py-2 font-semibold"></td></tr>
+                  <tr><th class="px-3 py-2 text-left bg-slate-100 font-bold">Tarikh</th><td id="out-tarikh" class="px-3 py-2"></td></tr>
+                  <tr><th class="px-3 py-2 text-left bg-slate-100 font-bold">Tempat</th><td id="out-tempat" class="px-3 py-2"></td></tr>
+                  <tr><th class="px-3 py-2 text-left bg-slate-100 font-bold">Anjuran</th><td id="out-anjuran" class="px-3 py-2"></td></tr>
+                  <tr><th class="px-3 py-2 text-left bg-slate-100 font-bold">Objektif</th><td id="out-objektif" class="px-3 py-2 whitespace-pre-line"></td></tr>
+                  <tr><th class="px-3 py-2 text-left bg-slate-100 font-bold">Guru Pengiring</th><td id="out-guru" class="px-3 py-2"></td></tr>
+                  <tr><th class="px-3 py-2 text-left bg-slate-100 font-bold">Peserta</th><td id="out-peserta" class="px-3 py-2"></td></tr>
+                  <tr><th class="px-3 py-2 text-left bg-slate-100 font-bold">Tentatif</th><td id="out-tentatif" class="px-3 py-2 whitespace-pre-line"></td></tr>
+                  <tr><th class="px-3 py-2 text-left bg-slate-100 font-bold">Pencapaian</th><td id="out-pencapaian" class="px-3 py-2 whitespace-pre-line"></td></tr>
                 </tbody>
               </table>
 
-              <div class="mt-8 pt-2 grid grid-cols-1 sm:grid-cols-2 gap-8 text-xs sm:text-sm">
-                <div class="space-y-9">
-                  <p class="font-semibold text-ink-900">Disediakan oleh:</p>
-                  <div>
-                    <div class="border-b border-dotted border-ink-900 pb-1 font-bold text-ink-900" id="out-disediakan"></div>
-                    <p class="text-xs text-ink-500 mt-1">AJK / Setiausaha Pandu Puteri SMK Zainab 1</p>
-                  </div>
+              <div class="space-y-2">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Laporan Bergambar:</p>
+                <div id="out-photo-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-8 pt-6 text-xs">
+                <div>
+                  <p class="font-bold">Disediakan oleh:</p>
+                  <div class="mt-8 border-b border-dotted border-slate-900 w-48"></div>
+                  <p id="out-disediakan" class="font-semibold mt-1"></p>
                 </div>
-                <div class="space-y-9">
-                  <p class="font-semibold text-ink-900">Disemak oleh:</p>
-                  <div>
-                    <div class="border-b border-dotted border-ink-900 pb-1 font-bold text-ink-900" id="out-disemak"></div>
-                    <p class="text-xs text-ink-500 mt-1">Guru Penasihat Pandu Puteri SMK Zainab 1</p>
-                  </div>
+                <div>
+                  <p class="font-bold">Disemak oleh:</p>
+                  <div class="mt-8 border-b border-dotted border-slate-900 w-48"></div>
+                  <p id="out-disemak" class="font-semibold mt-1"></p>
                 </div>
               </div>
             </div>
 
-            <!-- Sub-view 2: Laporan Aktiviti Mingguan (Minggu 1 - 12) -->
-            <div id="sheet-weekly-view" class="hidden space-y-4 text-xs sm:text-sm">
-              <div class="flex items-center justify-between gap-3 pb-2.5 border-b-2 border-slate-900">
-                <img id="wrep-school-logo" src="https://placehold.co/96x96/EAF3FC/1E3A8A?text=SMKZ1" alt="Logo SMK Zainab 1" onerror="this.onerror=null;this.src='https://placehold.co/96x96/EAF3FC/1E3A8A?text=SMKZ1';" class="w-14 h-14 rounded-2xl object-cover border border-slate-300 shrink-0" />
+            <!-- SHEET B: LAPORAN AKTIVITI MINGGUAN (1-12) -->
+            <div id="sheet-weekly-view" class="hidden space-y-4">
+              <div class="flex items-center justify-between gap-3 pb-3 border-b-2 border-slate-900">
+                <img id="wrep-school-logo" src="https://placehold.co/96x96/E0F2FE/0C4A6E?text=SMKZ1" alt="Logo SMK Zainab 1" class="w-14 h-14 rounded-2xl object-cover border border-slate-300 shrink-0" />
                 <div class="text-center flex-1">
-                  <p class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-slate-700">Persatuan Pandu Puteri Malaysia • SMK Zainab 1</p>
-                  <h3 id="wout-main-heading" class="text-base sm:text-xl font-black text-slate-950 uppercase tracking-wide mt-0.5">LAPORAN AKTIVITI MINGGUAN 1</h3>
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Persatuan Pandu Puteri Malaysia • SMK Zainab 1</p>
+                  <h3 id="wout-main-heading" class="text-base sm:text-lg font-black text-slate-950 uppercase tracking-wide mt-0.5">LAPORAN AKTIVITI MINGGUAN 1</h3>
                 </div>
-                <img id="wrep-unit-logo" src="https://placehold.co/96x96/FFFBF2/2563EB?text=PPM" alt="Logo Pandu Puteri" onerror="this.onerror=null;this.src='https://placehold.co/96x96/FFFBF2/2563EB?text=PPM';" class="w-14 h-14 rounded-2xl object-cover border border-slate-300 shrink-0" />
+                <img id="wrep-unit-logo" src="https://placehold.co/96x96/FFFBEB/0284C7?text=PPM" alt="Logo Pandu Puteri" class="w-14 h-14 rounded-2xl object-cover border border-slate-300 shrink-0" />
               </div>
 
-              <div class="space-y-2.5 text-slate-900">
+              <table class="report-table w-full text-xs sm:text-sm border-collapse">
+                <tbody>
+                  <tr>
+                    <th class="px-3 py-2 text-left bg-slate-100 w-44 font-bold">Guru Penasihat</th>
+                    <td class="px-3 py-2"><ol id="wout-advisors" class="list-decimal list-inside space-y-0.5"></ol></td>
+                  </tr>
+                  <tr><th class="px-3 py-2 text-left bg-slate-100 font-bold">Setiausaha</th><td id="wout-secretary" class="px-3 py-2"></td></tr>
+                  <tr><th class="px-3 py-2 text-left bg-slate-100 font-bold">Tarikh / Hari / Masa</th><td id="wout-datetime" class="px-3 py-2"></td></tr>
+                  <tr><th class="px-3 py-2 text-left bg-slate-100 font-bold">Perjumpaan Minggu Ke</th><td id="wout-week" class="px-3 py-2 font-bold"></td></tr>
+                  <tr><th class="px-3 py-2 text-left bg-slate-100 font-bold">Tempat</th><td id="wout-place" class="px-3 py-2"></td></tr>
+                  <tr><th class="px-3 py-2 text-left bg-slate-100 font-bold">Jumlah Kehadiran</th><td id="wout-attendance" class="px-3 py-2 font-bold"></td></tr>
+                  <tr><th class="px-3 py-2 text-left bg-slate-100 font-bold">Laporan Kegiatan</th><td id="wout-activity" class="px-3 py-2 whitespace-pre-line"></td></tr>
+                  <tr><th class="px-3 py-2 text-left bg-slate-100 font-bold">KBat Kokurikulum</th><td id="wout-kbat" class="px-3 py-2 whitespace-pre-line"></td></tr>
+                  <tr><th class="px-3 py-2 text-left bg-slate-100 font-bold">Hal-Hal Lain</th><td id="wout-other" class="px-3 py-2 whitespace-pre-line"></td></tr>
+                </tbody>
+              </table>
+
+              <div class="grid grid-cols-2 gap-6 pt-4 text-xs">
                 <div>
-                  <p class="font-bold">Guru Penasihat Bertugas</p>
-                  <ol id="wout-advisors" class="list-decimal list-inside pl-1 mt-0.5 space-y-0.5 font-medium"></ol>
+                  <p class="font-bold">Disediakan oleh:</p>
+                  <div class="mt-7 border-b border-dotted border-slate-900 w-44"></div>
+                  <p id="wout-sig-sec" class="font-bold mt-1"></p>
+                  <p class="text-[11px] text-slate-600">Setiausaha Pandu Puteri</p>
                 </div>
-
-                <div class="pt-1">
-                  <span class="font-bold">Setiausaha:</span>
-                  <span id="wout-secretary" class="font-medium ml-1"></span>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 pt-0.5">
-                  <span class="sm:col-span-4 font-bold">Tarikh / Hari / Masa:</span>
-                  <span id="wout-datetime" class="sm:col-span-8 font-medium"></span>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-1">
-                  <span class="sm:col-span-4 font-bold">Minggu:</span>
-                  <span id="wout-week" class="sm:col-span-8 font-medium"></span>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-1">
-                  <span class="sm:col-span-4 font-bold">Tempat:</span>
-                  <span id="wout-place" class="sm:col-span-8 font-medium"></span>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-1">
-                  <span class="sm:col-span-4 font-bold">Jumlah Kehadiran:</span>
-                  <span id="wout-attendance" class="sm:col-span-8 font-semibold"></span>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 pt-1">
-                  <span class="sm:col-span-4 font-bold">Laporan Kegiatan:</span>
-                  <span id="wout-activity" class="sm:col-span-8 font-medium whitespace-pre-line"></span>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 pt-1">
-                  <span class="sm:col-span-4 font-bold">KBat Kokurikulum semasa aktiviti:</span>
-                  <span id="wout-kbat" class="sm:col-span-8 font-medium whitespace-pre-line"></span>
-                </div>
-
-                <div class="pt-1">
-                  <p class="font-bold">Hal-Hal Lain:</p>
-                  <div id="wout-other" class="mt-0.5 whitespace-pre-line font-medium"></div>
-                </div>
-              </div>
-
-              <!-- Susunan Ruangan Tandatangan & Penyemak Kemas (Tanpa Cop Rasmi) -->
-              <div class="mt-6 pt-5 border-t border-slate-300 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
                 <div>
-                  <p class="font-bold text-slate-900">Disediakan oleh:</p>
-                  <div class="mt-10 border-b border-dotted border-slate-900 pb-1 font-bold text-slate-950 uppercase" id="wout-sig-sec"></div>
-                  <p class="text-xs font-semibold text-slate-700 mt-1">Setiausaha Pandu Puteri</p>
+                  <p class="font-bold">Disemak oleh:</p>
+                  <div class="mt-7 border-b border-dotted border-slate-900 w-44"></div>
+                  <p id="wout-sig-chair" class="font-bold mt-1"></p>
+                  <p class="text-[11px] text-slate-600">Pengerusi Pandu Puteri</p>
                 </div>
-
                 <div>
-                  <p class="font-bold text-slate-900">Disemak oleh:</p>
-                  <div class="mt-10 border-b border-dotted border-slate-900 pb-1 font-bold text-slate-950 uppercase" id="wout-sig-chair"></div>
-                  <p class="text-xs font-semibold text-slate-700 mt-1">Pengerusi Pandu Puteri</p>
+                  <p class="font-bold">Disemak oleh:</p>
+                  <div class="mt-7 border-b border-dotted border-slate-900 w-44"></div>
+                  <p id="wout-sig-adv" class="font-bold mt-1"></p>
+                  <p class="text-[11px] text-slate-600">Guru Penasihat</p>
                 </div>
-
                 <div>
-                  <p class="font-bold text-slate-900">Disemak oleh:</p>
-                  <div class="mt-10 border-b border-dotted border-slate-900 pb-1 font-bold text-slate-950 uppercase" id="wout-sig-adv"></div>
-                  <p class="text-xs font-semibold text-slate-700 mt-1">Guru Penasihat Pandu Puteri</p>
-                </div>
-
-                <div>
-                  <p class="font-bold text-slate-900">Disahkan oleh:</p>
-                  <div class="mt-10 border-b border-dotted border-slate-900 pb-1 font-bold text-slate-950 uppercase" id="wout-sig-pk"></div>
-                  <p class="text-xs font-semibold text-slate-700 mt-1">Penolong Kanan Kokurikulum</p>
+                  <p class="font-bold">Disahkan oleh:</p>
+                  <div class="mt-7 border-b border-dotted border-slate-900 w-44"></div>
+                  <p id="wout-sig-pk" class="font-bold mt-1"></p>
+                  <p class="text-[11px] text-slate-600">Penolong Kanan Kokurikulum</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- MODE B: GENERATED REPORTS HISTORY ARCHIVE -->
-          <div id="saved-reports-history-container" class="hidden space-y-4 no-print">
-            <div class="blue-cream-card rounded-3xl p-4 sm:p-5 space-y-3">
-              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-royal-200 pb-3">
-                <div>
-                  <h3 class="font-display text-base sm:text-lg font-bold text-ink-900">🗂️ Senarai Laporan Telah Dijana</h3>
-                  <p class="text-xs text-ink-500">Buka semula borang, cetak PDF, atau padam laporan yang tidak diperlukan</p>
-                </div>
-                <span id="history-total-label" class="text-xs font-bold px-3 py-1 rounded-full cream-accent-badge self-start sm:self-center">
-                  0 Laporan Tersimpan
-                </span>
-              </div>
-
-              <div>
-                <label for="report-history-search" class="sr-only">Cari Laporan</label>
-                <input
-                  type="text"
-                  id="report-history-search"
-                  oninput="renderSavedReportsHistory()"
-                  placeholder="🔍 Cari nama program, minggu, tarikh, tempat atau kegiatan..."
-                  class="w-full rounded-2xl border border-royal-200 bg-white px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-royal-600"
-                />
-              </div>
+          <!-- SAVED REPORTS ARCHIVE -->
+          <div id="report-history-panel" class="hidden space-y-4 no-print">
+            <div class="sky-soft-card rounded-3xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span id="history-total-label" class="text-xs font-extrabold text-royal-900">2 Laporan Tersimpan</span>
+              <input type="text" id="report-history-search" oninput="renderSavedReportsHistory()" placeholder="🔍 Cari tajuk, tarikh, atau tempat laporan..." class="w-full sm:w-72 rounded-2xl border border-royal-200 bg-white px-3.5 py-1.5 text-xs" />
             </div>
-
             <div id="saved-reports-history-list" class="space-y-3"></div>
-          </div>
-
-          <!-- MODE C: POSTER MEDIA AI GENERATOR -->
-          <div id="poster-ai-container" class="hidden space-y-4 no-print">
-            <div class="blue-cream-card rounded-3xl p-5 space-y-4">
-              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-royal-200 pb-3">
-                <div>
-                  <h3 class="font-display text-base sm:text-lg font-bold text-ink-900">🎨 Penjana Poster Hebahan AI (Gaya Ilustrasi Sekolah)</h3>
-                  <p class="text-xs text-ink-500">Jana poster penuh berilustrasi watak Pandu Puteri / SMK Zainab 1 lengkap dengan tipografi menarik!</p>
-                </div>
-                <button
-                  type="button"
-                  onclick="syncPosterFromCurrentReport()"
-                  class="px-3 py-1.5 rounded-2xl bg-royal-100 hover:bg-royal-200 text-royal-900 text-xs font-bold cursor-pointer self-start sm:self-center"
-                >
-                  🔄 Tarik Data Laporan Semasa
-                </button>
-              </div>
-
-              <!-- Pilihan Mod Poster -->
-              <div class="rounded-2xl bg-white border border-royal-200 p-3 space-y-2 text-xs">
-                <span class="block font-extrabold text-royal-900">✨ Pilih Mod Rekaan Poster:</span>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    id="poster-mode-fullai-btn"
-                    onclick="setPosterRenderMode('full_ai')"
-                    class="px-3 py-2 rounded-xl font-bold bg-royal-600 text-white text-left cursor-pointer"
-                  >
-                    🎨 Poster Penuh AI (Ilustrasi + Tipografi)
-                  </button>
-                  <button
-                    type="button"
-                    id="poster-mode-overlay-btn"
-                    onclick="setPosterRenderMode('overlay')"
-                    class="px-3 py-2 rounded-xl font-bold bg-royal-50 text-ink-700 hover:bg-royal-100 text-left cursor-pointer"
-                  >
-                    🖼️ Kad Teks + Foto Aktiviti Sendiri
-                  </button>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div>
-                  <label for="poster-title-input" class="block font-bold text-ink-700 mb-1">Tajuk Utama Poster</label>
-                  <input type="text" id="poster-title-input" oninput="renderPosterPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-xs sm:text-sm font-bold" />
-                </div>
-                <div>
-                  <label for="poster-badge-input" class="block font-bold text-ink-700 mb-1">Sub-Tajuk / Siri (Cth: KALI KE 7)</label>
-                  <input type="text" id="poster-badge-input" value="PERJUMPAAN MINGGUAN" oninput="renderPosterPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-xs sm:text-sm" />
-                </div>
-                <div>
-                  <label for="poster-datetime-input" class="block font-bold text-ink-700 mb-1">Tarikh &amp; Masa</label>
-                  <input type="text" id="poster-datetime-input" oninput="renderPosterPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-xs sm:text-sm" />
-                </div>
-                <div>
-                  <label for="poster-place-input" class="block font-bold text-ink-700 mb-1">Lokasi</label>
-                  <input type="text" id="poster-place-input" oninput="renderPosterPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-xs sm:text-sm" />
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div>
-                  <label for="poster-highlight-input" class="block font-bold text-ink-700 mb-1">Catatan Kehadiran / Slogan</label>
-                  <input type="text" id="poster-highlight-input" value="KEHADIRAN WAJIB BAGI SEMUA AHLI • Bersama kita aktif, bersatu kita cemerlang!" oninput="renderPosterPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 text-xs sm:text-sm" />
-                </div>
-                <div>
-                  <label for="poster-uniform-select" class="block font-bold text-ink-700 mb-1">👧🏻 Pakaian Watak Ilustrasi</label>
-                  <select id="poster-uniform-select" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 font-semibold">
-                    <option value="pandu_puteri">Uniform Pandu Puteri Malaysia (Biru &amp; Skaf)</option>
-                    <option value="baju_kurung">Baju Kurung Putih &amp; Kain Biru SMK Zainab 1</option>
-                    <option value="tshirt_unit">T-Shirt Kokurikulum &amp; Tudung</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                <div>
-                  <label for="poster-theme-select" class="block font-bold text-ink-700 mb-1">🎨 Tema Warna</label>
-                  <select id="poster-theme-select" onchange="renderPosterPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 font-semibold">
-                    <option value="royal">Biru Diraja, Merah Jambu &amp; Kuning</option>
-                    <option value="blush">Pastel Lavender, Rose &amp; Krim</option>
-                    <option value="emerald">Hijau Alam, Biru &amp; Emas</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="poster-ratio-select" class="block font-bold text-ink-700 mb-1">📐 Saiz / Nisbah</label>
-                  <select id="poster-ratio-select" onchange="renderPosterPreview()" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 font-semibold">
-                    <option value="3:4">Potret Hebahan (3:4)</option>
-                    <option value="1:1">Segi Empat IG (1:1)</option>
-                    <option value="9:16">Story / WhatsApp Status (9:16)</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="poster-ai-style" class="block font-bold text-ink-700 mb-1">✨ Gaya Ilustrasi AI</label>
-                  <select id="poster-ai-style" class="w-full rounded-2xl border border-royal-200 bg-white px-3 py-2 font-semibold">
-                    <option value="school_cartoon">Kartun 2D Sekolah Malaysia (Ceria &amp; Kemas)</option>
-                    <option value="watercolor">Cat Air Estetik &amp; Flora</option>
-                    <option value="scout">Perkhemahan &amp; Kepanduan</option>
-                  </select>
-                </div>
-              </div>
-
-              <!-- Tambahan: Pilihan Foto Latar Sebenar & Tetapan API Key Pilihan -->
-              <div class="rounded-2xl bg-white border border-royal-200 p-3.5 space-y-2.5 text-xs">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="font-extrabold text-royal-900">🖼️ Pilihan Foto Aktiviti / Kunci API Gemini</span>
-                  <div class="flex flex-wrap gap-1.5">
-                    <button
-                      type="button"
-                      onclick="useReportPhotoAsPosterBg()"
-                      class="px-2.5 py-1 rounded-xl bg-royal-100 hover:bg-royal-200 text-royal-900 font-bold cursor-pointer"
-                    >
-                      📸 Guna Foto Laporan
-                    </button>
-                    <button
-                      type="button"
-                      onclick="clearPosterBgImage()"
-                      class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer"
-                    >
-                      🔄 Reset Poster
-                    </button>
-                  </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <div>
-                    <label for="poster-custom-bg-file" class="block font-semibold text-ink-700 mb-1">Muat Naik Foto Sendiri (Mod Kad Teks)</label>
-                    <input
-                      type="file"
-                      id="poster-custom-bg-file"
-                      accept="image/*"
-                      onchange="handlePosterCustomBgUpload(event)"
-                      class="block w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-xl file:border-0 file:font-bold file:bg-royal-100 file:text-royal-900 cursor-pointer"
-                    />
-                  </div>
-                  <div>
-                    <label for="poster-gemini-api-key" class="block font-semibold text-ink-700 mb-1">Kunci API Gemini (Jika buka di GitHub)</label>
-                    <input
-                      type="password"
-                      id="poster-gemini-api-key"
-                      onchange="savePosterGeminiKey(this.value)"
-                      placeholder="AIzaSy... (Pilihan)"
-                      class="w-full rounded-xl border border-royal-200 bg-royal-50/40 px-2.5 py-1 text-xs"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div class="flex flex-wrap gap-2 pt-1">
-                <button
-                  type="button"
-                  id="btn-generate-ai-poster"
-                  onclick="generateAIPosterVisual()"
-                  class="flex-1 min-w-[170px] px-4 py-2.5 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white text-xs sm:text-sm font-bold cursor-pointer inline-flex items-center justify-center gap-1.5"
-                >
-                  ✨ Jana Poster Ilustrasi AI
-                </button>
-                <button
-                  type="button"
-                  onclick="downloadPosterAsPNG()"
-                  class="flex-1 min-w-[170px] px-4 py-2.5 rounded-2xl bg-royal-900 hover:bg-royal-700 text-white text-xs sm:text-sm font-bold cursor-pointer inline-flex items-center justify-center gap-1.5"
-                >
-                  📥 Muat Turun Poster (PNG)
-                </button>
-              </div>
-            </div>
-
-            <!-- Live Poster Preview Canvas Card -->
-            <div class="sky-soft-card rounded-3xl p-5 flex flex-col items-center">
-              <div id="poster-preview-wrapper" class="w-full max-w-[400px]">
-                <div
-                  id="poster-live-card"
-                  class="relative rounded-3xl overflow-hidden shadow-xl border-2 border-royal-200 aspect-[3/4] flex flex-col justify-between p-6 text-white bg-gradient-to-br from-[#1E3A8A] via-[#3B4D7A] to-[#6D286E]"
-                >
-                  <img
-                    id="poster-ai-bg-img"
-                    src=""
-                    alt=""
-                    class="hidden absolute inset-0 w-full h-full object-cover opacity-45 pointer-events-none"
-                  />
-                  <div id="poster-overlay-scrim" class="absolute inset-0 bg-gradient-to-b from-slate-950/45 via-slate-900/35 to-slate-950/80 pointer-events-none"></div>
-
-                  <!-- Top Header (Disembunyikan jika Mod Poster Penuh AI aktif) -->
-                  <div id="poster-overlay-header" class="relative z-10 flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                      <img id="poster-school-logo" src="https://placehold.co/96x96/EAF3FC/1E3A8A?text=SMKZ1" alt="Logo Sekolah" class="w-10 h-10 rounded-xl object-cover border border-white/60 bg-white" />
-                      <img id="poster-unit-logo" src="https://placehold.co/96x96/FFFBF2/2563EB?text=PPM" alt="Logo PPM" class="w-10 h-10 rounded-xl object-cover border border-white/60 bg-white" />
-                    </div>
-                    <span id="poster-out-badge" class="text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-300 text-slate-950 shadow-2xs">
-                      PERJUMPAAN MINGGUAN
-                    </span>
-                  </div>
-
-                  <!-- Center Content -->
-                  <div id="poster-overlay-body" class="relative z-10 my-auto py-4 space-y-3">
-                    <p class="text-[11px] font-bold uppercase tracking-widest text-amber-200">
-                      Persatuan Pandu Puteri Malaysia • SMK Zainab 1
-                    </p>
-                    <h4 id="poster-out-title" class="font-display text-xl sm:text-2xl font-extrabold leading-snug text-white drop-shadow-xs">
-                      Perjumpaan Mingguan &amp; Persiapan Perkhemahan Unit
-                    </h4>
-                    <div class="rounded-2xl bg-white/15 backdrop-blur-xs border border-white/25 p-3.5 text-xs leading-relaxed text-white/95">
-                      <p id="poster-out-highlight">KEHADIRAN WAJIB BAGI SEMUA AHLI • Bersama kita aktif, bersatu kita cemerlang!</p>
-                    </div>
-                  </div>
-
-                  <!-- Bottom Footer -->
-                  <div id="poster-overlay-footer" class="relative z-10 pt-3 border-t border-white/25 flex flex-col gap-1.5 text-xs">
-                    <div class="flex items-center justify-between gap-2 font-semibold text-amber-100">
-                      <span>📅 <span id="poster-out-datetime">18 November 2026</span></span>
-                    </div>
-                    <div class="flex items-center justify-between gap-2 font-semibold text-white/90">
-                      <span>📍 <span id="poster-out-place">Dataran SMK Zainab 1</span></span>
-                      <span class="text-[10px] font-extrabold uppercase tracking-wider opacity-80">#PanduPuteriSMKZ1</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <p id="poster-ai-status-text" class="text-[11px] text-ink-500 mt-3 text-center">
-                Klik <strong>✨ Jana Poster Ilustrasi AI</strong> untuk menjana poster penuh bergaya ilustrasi sekolah lengkap dengan watak &amp; tipografi!
-              </p>
-            </div>
           </div>
         </div>
       </div>
@@ -1353,75 +997,52 @@
     <!-- =================================================================== -->
     <section id="view-fees" class="tab-view hidden space-y-6">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="blue-cream-card rounded-3xl p-4">
-          <span class="text-xs font-bold text-ink-500">💰 Jumlah Kutipan Yuran</span>
-          <p id="fee-total-collected" class="font-display text-2xl font-bold text-royal-700 mt-1">RM0</p>
-          <p id="fee-target-summary" class="text-[11px] text-ink-500 mt-0.5">Sasaran: RM0</p>
+        <div class="blue-cream-card rounded-3xl p-5">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-royal-900">💰 Jumlah Kutipan</span>
+          <p id="fee-total-collected" class="font-display text-3xl font-bold text-ink-900 mt-2">RM0</p>
+          <p id="fee-target-summary" class="text-xs text-ink-500 mt-1">Sasaran penuh: RM0</p>
         </div>
-        <div class="blue-cream-card rounded-3xl p-4">
-          <span class="text-xs font-bold text-ink-500">✅ Sudah Bayar Penuh</span>
-          <p id="fee-paid-count" class="font-display text-2xl font-bold text-emerald-700 mt-1">0 Ahli</p>
-          <p class="text-[11px] text-ink-500 mt-0.5">Status bayaran lengkap</p>
+        <div class="blue-cream-card rounded-3xl p-5">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">✅ Sudah Bayar</span>
+          <p id="fee-paid-count" class="font-display text-3xl font-bold text-emerald-900 mt-2">0 Ahli</p>
+          <p class="text-xs text-ink-500 mt-1">Yuran tahunan RM25 selesai</p>
         </div>
-        <div class="blue-cream-card rounded-3xl p-4">
-          <span class="text-xs font-bold text-ink-500">⏳ Separa Bayar</span>
-          <p id="fee-partial-count" class="font-display text-2xl font-bold text-amber-700 mt-1">0 Ahli</p>
-          <p class="text-[11px] text-ink-500 mt-0.5">Bayaran berperingkat</p>
+        <div class="blue-cream-card rounded-3xl p-5">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800">⏳ Bayaran Separa</span>
+          <p id="fee-partial-count" class="font-display text-3xl font-bold text-amber-900 mt-2">0 Ahli</p>
+          <p class="text-xs text-ink-500 mt-1">Baki yuran belum dijelaskan</p>
         </div>
-        <div class="blue-cream-card rounded-3xl p-4">
-          <span class="text-xs font-bold text-ink-500">📌 Belum Bayar</span>
-          <p id="fee-pending-count" class="font-display text-2xl font-bold text-red-700 mt-1">0 Ahli</p>
-          <p class="text-[11px] text-ink-500 mt-0.5">Perlu peringatan bendahari</p>
+        <div class="blue-cream-card rounded-3xl p-5">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-red-800">📌 Belum Bayar</span>
+          <p id="fee-pending-count" class="font-display text-3xl font-bold text-red-900 mt-2">0 Ahli</p>
+          <p class="text-xs text-ink-500 mt-1">Perlu tindakan susulan bendahari</p>
         </div>
       </div>
 
-      <div class="sky-soft-card rounded-3xl p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-royal-100 pb-2.5">
-          <div>
-            <h3 class="font-display text-base font-bold text-ink-900">📊 Rumusan Kutipan Yuran Mengikut Tingkatan</h3>
-            <p class="text-xs text-ink-500">Klik kad tingkatan untuk menapis &amp; menyusun senarai yuran mengikut tingkatan tersebut</p>
-          </div>
-          <button type="button" onclick="selectFeeFormFilter('Semua')" class="px-3 py-1.5 rounded-xl bg-royal-100 hover:bg-royal-200 text-royal-900 text-xs font-bold cursor-pointer">
-            ✨ Tunjuk Semua Tingkatan
-          </button>
-        </div>
-        <div id="fee-form-summary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
-      </div>
+      <div id="fee-form-summary-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
 
-      <div class="blue-cream-card rounded-3xl p-4 sm:p-5 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1">
-          <div>
-            <label for="fee-filter-form" class="block text-xs font-bold text-ink-700 mb-1">🎓 Tapis Tingkatan</label>
-            <select id="fee-filter-form" onchange="renderFeesTable()" class="w-full rounded-2xl border border-royal-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold">
-              <option value="Semua">Semua Tingkatan (1–5)</option>
-              <option value="Tingkatan 1">Tingkatan 1</option>
-              <option value="Tingkatan 2">Tingkatan 2</option>
-              <option value="Tingkatan 3">Tingkatan 3</option>
-              <option value="Tingkatan 4">Tingkatan 4</option>
-              <option value="Tingkatan 5">Tingkatan 5</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="fee-filter-status" class="block text-xs font-bold text-ink-700 mb-1">💳 Status Bayaran</label>
-            <select id="fee-filter-status" onchange="renderFeesTable()" class="w-full rounded-2xl border border-royal-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold">
-              <option value="Semua">Semua Status</option>
-              <option value="Sudah Bayar">Sudah Bayar</option>
-              <option value="Separa">Separa</option>
-              <option value="Belum Bayar">Belum Bayar</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="fee-sort-by" class="block text-xs font-bold text-ink-700 mb-1">🔃 Susun (Sorting)</label>
-            <select id="fee-sort-by" onchange="renderFeesTable()" class="w-full rounded-2xl border border-royal-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-royal-900">
-              <option value="form_asc">Tingkatan 1 → Tingkatan 5 (Naik)</option>
-              <option value="form_desc">Tingkatan 5 → Tingkatan 1 (Menurun)</option>
-              <option value="amount_desc">Jumlah Bayaran (Tinggi → Rendah)</option>
-              <option value="status_asc">Status Bayaran (Belum → Separa → Selesai)</option>
-              <option value="name_asc">Nama Ahli (A – Z)</option>
-            </select>
-          </div>
+      <div class="sky-soft-card rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <select id="fee-filter-form" onchange="renderFeesTable()" class="rounded-2xl border border-royal-200 bg-white px-3.5 py-2 text-xs font-bold">
+            <option value="Semua">Semua Tingkatan (1–5)</option>
+            <option value="Tingkatan 1">Tingkatan 1</option>
+            <option value="Tingkatan 2">Tingkatan 2</option>
+            <option value="Tingkatan 3">Tingkatan 3</option>
+            <option value="Tingkatan 4">Tingkatan 4</option>
+            <option value="Tingkatan 5">Tingkatan 5</option>
+          </select>
+          <select id="fee-filter-status" onchange="renderFeesTable()" class="rounded-2xl border border-royal-200 bg-white px-3.5 py-2 text-xs font-bold">
+            <option value="Semua">Semua Status Bayaran</option>
+            <option value="Sudah Bayar">✅ Sudah Bayar</option>
+            <option value="Separa">⏳ Separa</option>
+            <option value="Belum Bayar">📌 Belum Bayar</option>
+          </select>
+          <select id="fee-sort-by" onchange="renderFeesTable()" class="rounded-2xl border border-royal-200 bg-white px-3.5 py-2 text-xs font-bold">
+            <option value="form_asc">Susun: Tingkatan (1 → 5)</option>
+            <option value="form_desc">Susun: Tingkatan (5 → 1)</option>
+            <option value="amount_desc">Susun: Jumlah Tertinggi</option>
+            <option value="status_asc">Susun: Belum Bayar Dahulu</option>
+          </select>
         </div>
       </div>
 
@@ -1429,13 +1050,13 @@
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-royal-100/90 border-b border-royal-200 text-[11px] font-extrabold uppercase tracking-wider text-royal-900">
-                <th class="py-3.5 px-4">Bil</th>
-                <th class="py-3.5 px-4">Nama Ahli (Klik Profil)</th>
+              <tr class="bg-royal-100 border-b border-royal-200 text-[11px] font-extrabold uppercase tracking-wider text-royal-900">
+                <th class="py-3.5 px-4 w-12">Bil</th>
+                <th class="py-3.5 px-4">Nama Ahli</th>
                 <th class="py-3.5 px-4">Tingkatan</th>
                 <th class="py-3.5 px-4">Kumpulan Bunga</th>
                 <th class="py-3.5 px-4">Jumlah (RM)</th>
-                <th class="py-3.5 px-4">Status Bayaran</th>
+                <th class="py-3.5 px-4">Status</th>
                 <th class="py-3.5 px-4">Tarikh Bayar</th>
               </tr>
             </thead>
@@ -1449,37 +1070,25 @@
     <!-- TAB 5: PENGLIBATAN & PERTANDINGAN                                   -->
     <!-- =================================================================== -->
     <section id="view-involvement" class="tab-view hidden space-y-6">
-      <div class="sky-soft-card rounded-3xl p-5 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1">
-          <div>
-            <label for="inv-filter-level" class="block text-xs font-bold text-ink-700 mb-1">🏅 Peringkat</label>
-            <select id="inv-filter-level" onchange="renderInvolvementTable()" class="w-full rounded-2xl border border-royal-200 bg-white px-3.5 py-2 text-sm">
-              <option value="Semua">Semua Peringkat</option>
-              <option value="Sekolah">Sekolah</option>
-              <option value="Daerah">Daerah</option>
-              <option value="Negeri">Negeri</option>
-              <option value="Kebangsaan">Kebangsaan</option>
-              <option value="Antarabangsa">Antarabangsa</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="inv-filter-year" class="block text-xs font-bold text-ink-700 mb-1">📅 Tahun</label>
-            <select id="inv-filter-year" onchange="renderInvolvementTable()" class="w-full rounded-2xl border border-royal-200 bg-white px-3.5 py-2 text-sm">
-              <option value="Semua">Semua Tahun</option>
-              <option value="2026">2026</option>
-              <option value="2025">2025</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="inv-search-input" class="block text-xs font-bold text-ink-700 mb-1">🔍 Cari Nama Ahli / Acara</label>
-            <input type="text" id="inv-search-input" oninput="renderInvolvementTable()" placeholder="Nama ahli atau pertandingan..." class="w-full rounded-2xl border border-royal-200 bg-white px-3.5 py-2 text-sm" />
-          </div>
+      <div class="sky-soft-card rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <select id="inv-filter-level" onchange="renderInvolvementTable()" class="rounded-2xl border border-royal-200 bg-white px-3.5 py-2 text-xs font-bold">
+            <option value="Semua">Semua Peringkat</option>
+            <option value="Sekolah">Sekolah</option>
+            <option value="Daerah">Daerah</option>
+            <option value="Negeri">Negeri</option>
+            <option value="Kebangsaan">Kebangsaan</option>
+            <option value="Antarabangsa">Antarabangsa</option>
+          </select>
+          <select id="inv-filter-year" onchange="renderInvolvementTable()" class="rounded-2xl border border-royal-200 bg-white px-3.5 py-2 text-xs font-bold">
+            <option value="Semua">Semua Tahun</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+          </select>
+          <input type="text" id="inv-search-input" oninput="renderInvolvementTable()" placeholder="🔍 Cari nama ahli atau acara..." class="rounded-2xl border border-royal-200 bg-white px-3.5 py-2 text-xs" />
         </div>
-
-        <button type="button" onclick="openAddInvolvementModal()" class="px-4 py-2.5 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer">
-          🏆 + Rekod Penglibatan
+        <button type="button" onclick="openAddInvolvementModal()" class="px-4 py-2 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white text-xs font-bold cursor-pointer">
+          🏆 + Tambah Rekod Pertandingan
         </button>
       </div>
 
@@ -1487,10 +1096,10 @@
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-royal-100/90 border-b border-royal-200 text-[11px] font-extrabold uppercase tracking-wider text-royal-900">
-                <th class="py-3.5 px-4">Nama Ahli (Klik Profil)</th>
-                <th class="py-3.5 px-4">Kumpulan Bunga</th>
-                <th class="py-3.5 px-4">Pertandingan / Program</th>
+              <tr class="bg-royal-100 border-b border-royal-200 text-[11px] font-extrabold uppercase tracking-wider text-royal-900">
+                <th class="py-3.5 px-4">Nama Ahli</th>
+                <th class="py-3.5 px-4">Kumpulan</th>
+                <th class="py-3.5 px-4">Pertandingan / Acara</th>
                 <th class="py-3.5 px-4">Peringkat</th>
                 <th class="py-3.5 px-4">Tahun</th>
                 <th class="py-3.5 px-4">Pencapaian</th>
@@ -1507,113 +1116,106 @@
     <!-- TAB 6: CARTA ORGANISASI                                             -->
     <!-- =================================================================== -->
     <section id="view-org" class="tab-view hidden space-y-6">
-      <div class="blue-cream-card rounded-3xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 no-print">
+      <div class="sky-soft-card rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 no-print">
         <div class="flex flex-wrap gap-2">
-          <button type="button" id="org-view-btn-school" onclick="setOrgViewMode('school')" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
-            🏫 Carta Keseluruhan Sekolah
+          <button type="button" id="org-view-btn-school" onclick="setOrgViewMode('school')" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-royal-600 text-white cursor-pointer">
+            🏫 Carta Sekolah &amp; Unit
           </button>
-          <button type="button" id="org-view-btn-ajk" onclick="setOrgViewMode('ajk')" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
-            🎀 Carta AJK Tertinggi
+          <button type="button" id="org-view-btn-ajk" onclick="setOrgViewMode('ajk')" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-white text-ink-700 border border-royal-200 cursor-pointer">
+            🎀 AJK Tertinggi
           </button>
-          <button type="button" id="org-view-btn-patrol" onclick="setOrgViewMode('patrol')" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
-            🌸 Carta Kumpulan Bunga
+          <button type="button" id="org-view-btn-patrol" onclick="setOrgViewMode('patrol')" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-white text-ink-700 border border-royal-200 cursor-pointer">
+            🌸 Kumpulan Bunga
           </button>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="org-edit-toggle-btn" onclick="toggleOrgEditMode()" class="px-3.5 py-2 rounded-2xl cream-accent-badge hover:bg-cream-300 text-xs sm:text-sm font-bold cursor-pointer">
-            ✏️ Edit Carta &amp; Gambar
+          <div id="org-patrol-filter-wrap" class="hidden">
+            <select id="org-patrol-filter" onchange="renderOrgChartBody()" class="rounded-2xl border border-royal-200 bg-white px-3 py-2 text-xs font-bold"></select>
+          </div>
+          <button type="button" onclick="toggleOrgEditMode()" class="px-3.5 py-2 rounded-2xl bg-royal-100 hover:bg-royal-200 text-royal-900 text-xs font-bold cursor-pointer">
+            ✏️ Sunting Carta
           </button>
-          <button type="button" onclick="generateAndPrintOrgChart()" class="px-4 py-2 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white text-xs sm:text-sm font-bold cursor-pointer inline-flex items-center gap-1.5">
-            🖨️ Jana &amp; Cetak Carta
+          <button type="button" onclick="generateAndPrintOrgChart()" class="px-4 py-2 rounded-2xl bg-royal-900 hover:bg-royal-700 text-white text-xs font-bold cursor-pointer">
+            🖨️ Cetak Carta
           </button>
         </div>
       </div>
 
-      <div id="org-editor-panel" class="hidden sky-soft-card rounded-3xl p-5 space-y-4 no-print">
-        <div class="flex items-center justify-between border-b border-royal-100 pb-2.5">
-          <div>
-            <h3 class="font-display text-base font-bold text-ink-900">✏️ Tetapan, Suntingan &amp; Muat Naik Gambar Carta Organisasi</h3>
-            <p class="text-xs text-ink-500">Kemaskini jawatan, nama penyandang, nama kumpulan bunga, atau muat naik gambar terus</p>
-          </div>
-          <span id="org-permission-hint" class="text-[11px] font-bold px-2.5 py-1 rounded-full cream-accent-badge"></span>
+      <!-- ORG EDITOR PANEL -->
+      <div id="org-editor-panel" class="hidden blue-cream-card rounded-3xl p-5 space-y-5 no-print">
+        <div class="flex items-center justify-between border-b border-royal-200 pb-3">
+          <h3 class="font-display text-base font-bold text-ink-900">✏️ Kemaskini Carta Organisasi</h3>
+          <span id="org-permission-hint" class="text-xs font-bold cream-accent-badge px-3 py-1 rounded-full"></span>
         </div>
 
-        <div id="org-edit-school-ajk" class="space-y-4">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-            <div class="bg-cream-100/80 p-3 rounded-2xl border border-royal-100 space-y-2">
-              <label for="org-ed-pengetua" class="block font-bold text-ink-700">Pengetua SMK Zainab 1</label>
-              <input type="text" id="org-ed-pengetua" class="w-full rounded-xl border border-royal-200 bg-white px-3 py-1.5" />
+        <div id="org-edit-school-ajk" class="space-y-4 text-xs">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="bg-white p-3 rounded-2xl border border-royal-200 space-y-2">
               <div class="flex items-center gap-2">
-                <img id="org-prev-pengetua" src="" alt="Foto Pengetua" class="w-10 h-10 rounded-xl object-cover border border-royal-200 bg-white shrink-0" />
-                <input type="file" accept="image/*" onchange="handleOrgLeaderPhotoUpload(event, 'pengetua')" class="block w-full text-[11px] cursor-pointer" />
+                <img id="org-prev-pengetua" src="" alt="Pengetua" class="w-10 h-10 rounded-xl object-cover border" />
+                <label class="font-bold text-ink-700">Penaung / Pengetua</label>
               </div>
+              <input type="text" id="org-ed-pengetua" class="w-full rounded-xl border border-royal-200 px-2.5 py-1.5" />
+              <input type="file" accept="image/*" onchange="handleOrgLeaderPhotoUpload(event, 'pengetua')" class="block w-full text-[11px]" />
             </div>
-
-            <div class="bg-cream-100/80 p-3 rounded-2xl border border-royal-100 space-y-2">
-              <label for="org-ed-pk" class="block font-bold text-ink-700">PK Kokurikulum</label>
-              <input type="text" id="org-ed-pk" class="w-full rounded-xl border border-royal-200 bg-white px-3 py-1.5" />
+            <div class="bg-white p-3 rounded-2xl border border-royal-200 space-y-2">
               <div class="flex items-center gap-2">
-                <img id="org-prev-pk" src="" alt="Foto PK Kokurikulum" class="w-10 h-10 rounded-xl object-cover border border-royal-200 bg-white shrink-0" />
-                <input type="file" accept="image/*" onchange="handleOrgLeaderPhotoUpload(event, 'pkKoko')" class="block w-full text-[11px] cursor-pointer" />
+                <img id="org-prev-pk" src="" alt="PK" class="w-10 h-10 rounded-xl object-cover border" />
+                <label class="font-bold text-ink-700">Penasihat / PK Kokurikulum</label>
               </div>
+              <input type="text" id="org-ed-pk" class="w-full rounded-xl border border-royal-200 px-2.5 py-1.5" />
+              <input type="file" accept="image/*" onchange="handleOrgLeaderPhotoUpload(event, 'pkKoko')" class="block w-full text-[11px]" />
             </div>
-
-            <div class="bg-cream-100/80 p-3 rounded-2xl border border-royal-100 space-y-2">
-              <label for="org-ed-guru" class="block font-bold text-ink-700">Guru Penasihat Utama</label>
-              <input type="text" id="org-ed-guru" class="w-full rounded-xl border border-royal-200 bg-white px-3 py-1.5" />
+            <div class="bg-white p-3 rounded-2xl border border-royal-200 space-y-2">
               <div class="flex items-center gap-2">
-                <img id="org-prev-guru" src="" alt="Foto Guru Penasihat Utama" class="w-10 h-10 rounded-xl object-cover border border-royal-200 bg-white shrink-0" />
-                <input type="file" accept="image/*" onchange="handleOrgLeaderPhotoUpload(event, 'guru')" class="block w-full text-[11px] cursor-pointer" />
+                <img id="org-prev-guru" src="" alt="Guru" class="w-10 h-10 rounded-xl object-cover border" />
+                <label class="font-bold text-ink-700">Ketua Guru Penasihat</label>
               </div>
+              <input type="text" id="org-ed-guru" class="w-full rounded-xl border border-royal-200 px-2.5 py-1.5" />
+              <input type="file" accept="image/*" onchange="handleOrgLeaderPhotoUpload(event, 'guru')" class="block w-full text-[11px]" />
             </div>
           </div>
 
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-royal-900">🎀 Jawatan &amp; Gambar AJK Tertinggi</span>
-              <button type="button" onclick="addAjkPositionRow()" class="px-3 py-1 rounded-xl cream-accent-badge hover:bg-cream-300 text-xs font-bold cursor-pointer">
-                + Tambah Jawatan
-              </button>
+              <p class="font-bold text-royal-900">Senarai Jawatan AJK Tertinggi</p>
+              <button type="button" onclick="addAjkPositionRow()" class="px-3 py-1 rounded-xl bg-royal-100 text-royal-900 font-bold cursor-pointer">+ Tambah Jawatan</button>
             </div>
             <div id="org-ajk-edit-rows" class="space-y-2"></div>
           </div>
 
-          <div class="flex justify-end">
-            <button type="button" onclick="saveSchoolAndAjkOrg()" class="px-4 py-2 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
-              💾 Simpan Carta Sekolah &amp; AJK
-            </button>
-          </div>
+          <button type="button" onclick="saveSchoolAndAjkOrg()" class="px-4 py-2 rounded-2xl bg-royal-600 text-white font-bold cursor-pointer">
+            💾 Simpan Carta Sekolah &amp; AJK
+          </button>
         </div>
 
-        <div id="org-edit-patrol" class="hidden space-y-3 text-xs">
-          <div class="grid grid-cols-1 md:grid-cols-5 gap-3 items-end">
+        <div id="org-edit-patrol" class="pt-3 border-t border-royal-200 space-y-3 text-xs">
+          <div class="flex items-center justify-between">
+            <p class="font-bold text-royal-900">🌸 Sunting Kumpulan Kecil Bunga</p>
+            <button type="button" onclick="addNewFlowerPatrol()" class="px-3 py-1 rounded-xl bg-royal-100 text-royal-900 font-bold cursor-pointer">+ Kumpulan Baharu</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-white p-3.5 rounded-2xl border border-royal-200">
             <div>
-              <label for="org-patrol-edit-select" class="block font-bold text-ink-700 mb-1">🌸 Pilih Kumpulan</label>
-              <select id="org-patrol-edit-select" onchange="loadPatrolEditorFields()" class="w-full rounded-xl border border-royal-200 bg-white px-3 py-1.5 font-semibold"></select>
+              <label class="block font-bold text-ink-700 mb-1">Pilih Kumpulan</label>
+              <select id="org-patrol-edit-select" onchange="loadPatrolEditorFields()" class="w-full rounded-xl border border-royal-200 px-2.5 py-1.5 font-bold"></select>
             </div>
             <div>
-              <label for="org-patrol-name-input" class="block font-bold text-ink-700 mb-1">🏷️ Nama Kumpulan Bunga</label>
-              <input type="text" id="org-patrol-name-input" placeholder="Cth: Bunga Kenanga" class="w-full rounded-xl border border-royal-200 bg-white px-3 py-1.5 font-bold" />
+              <label class="block font-bold text-ink-700 mb-1">Nama Bunga</label>
+              <input type="text" id="org-patrol-name-input" class="w-full rounded-xl border border-royal-200 px-2.5 py-1.5" />
             </div>
             <div>
-              <label for="org-patrol-leader" class="block font-bold text-ink-700 mb-1">👑 Ketua Kumpulan</label>
-              <input type="text" id="org-patrol-leader" class="w-full rounded-xl border border-royal-200 bg-white px-3 py-1.5" />
+              <label class="block font-bold text-ink-700 mb-1">Ketua Kumpulan</label>
+              <input type="text" id="org-patrol-leader" class="w-full rounded-xl border border-royal-200 px-2.5 py-1.5" />
             </div>
             <div>
-              <label for="org-patrol-assistant" class="block font-bold text-ink-700 mb-1">🌷 Penolong Ketua</label>
-              <input type="text" id="org-patrol-assistant" class="w-full rounded-xl border border-royal-200 bg-white px-3 py-1.5" />
-            </div>
-            <div>
-              <label class="block font-bold text-ink-700 mb-1">📸 Gambar Kumpulan</label>
-              <input type="file" accept="image/*" onchange="handleOrgPatrolPhotoUpload(event)" class="block w-full text-[11px] cursor-pointer" />
+              <label class="block font-bold text-ink-700 mb-1">Penolong Ketua</label>
+              <input type="text" id="org-patrol-assistant" class="w-full rounded-xl border border-royal-200 px-2.5 py-1.5" />
             </div>
           </div>
-          <div class="flex flex-wrap justify-between items-center gap-2 pt-1">
-            <button type="button" onclick="addNewFlowerPatrol()" class="px-3.5 py-2 rounded-2xl cream-accent-badge hover:bg-cream-300 text-xs font-bold cursor-pointer">
-              🌸 + Tambah Kumpulan Bunga Baharu
-            </button>
-            <button type="button" onclick="savePatrolLeadership()" class="px-4 py-2 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <input type="file" accept="image/*" onchange="handleOrgPatrolPhotoUpload(event)" class="text-xs" />
+            <button type="button" onclick="savePatrolLeadership()" class="px-4 py-2 rounded-2xl bg-royal-900 text-white font-bold cursor-pointer">
               💾 Simpan Kumpulan Bunga
             </button>
           </div>
@@ -1621,138 +1223,102 @@
       </div>
 
       <div id="printable-org-container" class="org-chart-canvas rounded-3xl p-5 sm:p-8 space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-purple-900/20 pb-4">
-          <div>
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-purple-800">🌸 SMK Zainab 1 • Pandu Puteri Malaysia</span>
-            <h2 id="org-chart-title" class="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Carta Organisasi Keseluruhan Sekolah</h2>
-          </div>
-          <div id="org-patrol-filter-wrap" class="hidden flex items-center gap-2 no-print">
-            <label for="org-patrol-filter" class="text-xs font-bold text-slate-800">🌸 Kumpulan Bunga:</label>
-            <select id="org-patrol-filter" onchange="renderOrgChartBody()" class="rounded-2xl border border-purple-300 bg-amber-50 px-3 py-1.5 text-xs sm:text-sm font-bold text-purple-950">
-              <option value="Semua">Semua Kumpulan Bunga</option>
-            </select>
-          </div>
+        <div class="text-center border-b-2 border-purple-900 pb-4">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-purple-900">Persatuan Pandu Puteri Malaysia • SMK Zainab 1</p>
+          <h2 id="org-chart-title" class="font-display text-lg sm:text-2xl font-bold text-slate-900 mt-1">Carta Organisasi</h2>
         </div>
-
-        <div id="org-chart-body" class="space-y-6"></div>
+        <div id="org-chart-body"></div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 7: PROFIL GURU PENASIHAT (10 PROFIL LENGKAP)                    -->
+    <!-- TAB 7: PROFIL GURU PENASIHAT                                        -->
     <!-- =================================================================== -->
     <section id="view-advisors" class="tab-view hidden space-y-6">
-      <div class="blue-cream-card rounded-3xl p-5 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+      <div class="sky-soft-card rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-royal-700">👩‍🏫 Direktori Rasmi Unit Beruniform</span>
-          <h2 class="font-display text-xl font-bold text-ink-900 mt-0.5">Profil Guru Penasihat Pandu Puteri SMK Zainab 1</h2>
-          <p class="text-xs text-ink-500 mt-0.5">Memaparkan 10 Guru Penasihat dengan maklumat penuh, gambar profil, carian pantas &amp; suntingan</p>
+          <h2 class="font-display text-lg font-bold text-ink-900">👩‍🏫 Direktori Guru Penasihat Pandu Puteri</h2>
+          <p class="text-xs text-ink-500">Senarai guru penasihat &amp; pembahagian kumpulan bunga SMK Zainab 1</p>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full lg:w-auto lg:min-w-[420px]">
-          <div>
-            <label for="adv-search-input" class="block text-xs font-bold text-ink-700 mb-1">🔍 Cari Nama / No. ID / Jawatan</label>
-            <input type="text" id="adv-search-input" oninput="renderAdvisorsDirectory()" placeholder="Taip nama atau ID guru..." class="w-full rounded-2xl border border-royal-200 bg-white px-3.5 py-2 text-xs sm:text-sm" />
-          </div>
-          <div>
-            <label for="adv-role-filter" class="block text-xs font-bold text-ink-700 mb-1">🌸 Penugasan / Kumpulan</label>
-            <select id="adv-role-filter" onchange="renderAdvisorsDirectory()" class="w-full rounded-2xl border border-royal-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold">
-              <option value="Semua">Semua Guru Penasihat (10)</option>
-            </select>
-          </div>
+        <div class="flex flex-wrap gap-2">
+          <select id="adv-role-filter" onchange="renderAdvisorsDirectory()" class="rounded-2xl border border-royal-200 bg-white px-3.5 py-2 text-xs font-bold"></select>
+          <input type="text" id="adv-search-input" oninput="renderAdvisorsDirectory()" placeholder="🔍 Cari nama atau ID guru..." class="rounded-2xl border border-royal-200 bg-white px-3.5 py-2 text-xs" />
         </div>
       </div>
-
-      <div id="advisors-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4"></div>
+      <div id="advisors-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4"></div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 8: PENGURUSAN ADMIN (GURU PENASIHAT ONLY)                      -->
+    <!-- TAB 8: PENGURUSAN ADMIN (GURU PENASIHAT SAHAJA)                     -->
     <!-- =================================================================== -->
     <section id="view-admin" class="tab-view hidden space-y-6">
-      <div class="blue-cream-card rounded-3xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="blue-cream-card rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap gap-2">
-          <button type="button" id="admin-sub-btn-logos" onclick="switchAdminSubtab('logos')" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
-            🖼️ Logo &amp; Pangkalan Data
+          <button type="button" id="admin-sub-btn-logos" onclick="switchAdminSubtab('logos')" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-royal-600 text-white cursor-pointer">
+            🏫 Logo &amp; Sambungan Google Sheets
           </button>
-          <button type="button" id="admin-sub-btn-members" onclick="switchAdminSubtab('members')" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
-            👧🏻 Ahli Pukal &amp; Naik Tingkatan
+          <button type="button" id="admin-sub-btn-members" onclick="switchAdminSubtab('members')" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-white text-ink-700 border border-royal-200 cursor-pointer">
+            👧🏻 Ahli &amp; Naik Tingkatan
           </button>
-          <button type="button" id="admin-sub-btn-patrols" onclick="switchAdminSubtab('patrols')" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
-            🌸 Edit Kumpulan Bunga &amp; Foto
+          <button type="button" id="admin-sub-btn-patrols" onclick="switchAdminSubtab('patrols')" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-white text-ink-700 border border-royal-200 cursor-pointer">
+            🌸 Kumpulan Kecil Bunga
           </button>
         </div>
-        <span class="text-xs font-bold px-3 py-1 rounded-full bg-royal-100 text-royal-900 self-start sm:self-center">
-          👩‍🏫 Mod Guru Penasihat
-        </span>
+        <span id="gsheet-sync-badge" class="text-xs font-extrabold px-3 py-1 rounded-full cream-accent-badge">Mod Tempatan</span>
       </div>
 
-      <!-- ADMIN SUBTAB A: LOGOS & PANGKALAN DATA -->
+      <!-- ADMIN SUBTAB A: LOGOS & APPS SCRIPT URL -->
       <div id="admin-panel-logos" class="admin-panel space-y-6">
-        <div class="sky-soft-card rounded-3xl p-5 space-y-3.5">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-royal-100 pb-3">
-            <div>
-              <h3 class="font-display text-base font-bold text-ink-900">🔗 Sambungan Pangkalan Data Google Sheets (Apps Script)</h3>
-              <p class="text-xs text-ink-500">Tampal URL Web App Apps Script (<code class="bg-royal-50 px-1.5 py-0.5 rounded text-royal-900">.../exec</code>) supaya semua data disegerakkan secara automatik</p>
-            </div>
-            <span id="gsheet-sync-badge" class="text-xs font-extrabold px-3 py-1 rounded-full cream-accent-badge self-start sm:self-center">
-              Mod Tempatan (Belum Disambung)
-            </span>
+        <div class="sky-soft-card rounded-3xl p-5 space-y-4">
+          <div>
+            <h3 class="font-display text-base font-bold text-ink-900">🔗 Sambungan Google Sheets (Apps Script Web App URL)</h3>
+            <p class="text-xs text-ink-500">Masukkan URL Web App (<code class="bg-royal-50 px-1.5 py-0.5 rounded">/exec</code>) untuk menyegerakkan data secara langsung antara GitHub dan Google Sheets.</p>
           </div>
-
           <div class="flex flex-col sm:flex-row gap-2.5">
-            <input type="url" id="admin-apps-script-url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="flex-1 rounded-2xl border border-royal-200 bg-white px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-royal-600" />
-            <button type="button" onclick="saveAndSyncAppsScriptUrl()" class="px-4 py-2 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap">
-              🔄 Simpan &amp; Segerak Sekarang
+            <input type="url" id="admin-apps-script-url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 rounded-2xl border border-royal-200 bg-white px-3.5 py-2 text-xs sm:text-sm" />
+            <button type="button" onclick="saveAndSyncAppsScriptUrl()" class="px-4 py-2 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white text-xs font-bold cursor-pointer">
+              🔄 Simpan &amp; Tarik Data
             </button>
-            <button type="button" onclick="pushFullStateToGoogleSheets()" class="px-4 py-2 rounded-2xl bg-royal-900 hover:bg-royal-700 text-white text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap">
-              ☁️ Muat Naik Semua Data ke Sheets
+            <button type="button" onclick="pushFullStateToGoogleSheets()" class="px-4 py-2 rounded-2xl bg-royal-900 hover:bg-royal-700 text-white text-xs font-bold cursor-pointer">
+              ☁️ Muat Naik Semua ke Sheets
             </button>
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="blue-cream-card rounded-3xl p-5 space-y-4">
-            <div class="flex items-center justify-between">
-              <h3 class="font-display text-base font-bold text-ink-900">🏫 Logo Sekolah (SMK Zainab 1)</h3>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-royal-100 text-royal-900">Header &amp; Laporan</span>
-            </div>
-            <div class="flex items-start gap-4">
-              <img id="admin-prev-school-logo" src="https://placehold.co/96x96/EAF3FC/1E3A8A?text=SMKZ1" alt="Pratonton Logo Sekolah" onerror="this.onerror=null;this.src='https://placehold.co/96x96/EAF3FC/1E3A8A?text=SMKZ1';" class="w-20 h-20 rounded-2xl object-cover border-2 border-royal-200 bg-white shrink-0" />
-              <div class="space-y-2.5 flex-1">
-                <div class="flex gap-1.5">
-                  <input type="url" id="admin-school-logo-url" placeholder="Tampal pautan gambar / Google Drive..." class="flex-1 rounded-xl border border-royal-200 bg-white px-2.5 py-1.5 text-xs" />
-                  <button type="button" onclick="saveLogoUrl('school')" class="px-3 py-1.5 rounded-xl bg-royal-600 hover:bg-royal-700 text-white text-xs font-bold cursor-pointer whitespace-nowrap">
-                    💾 Simpan
-                  </button>
-                </div>
-                <input type="file" accept="image/*" onchange="handleLogoUpload(event, 'school')" class="block w-full text-xs text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-royal-100 file:text-royal-900 cursor-pointer" />
-                <button type="button" onclick="resetLogoDefault('school')" class="text-xs font-semibold text-ink-500 hover:text-ink-900 underline cursor-pointer">
-                  Kembalikan logo asal
-                </button>
+          <div class="blue-cream-card rounded-3xl p-5 space-y-3">
+            <div class="flex items-center gap-3">
+              <img id="admin-prev-school-logo" src="https://placehold.co/96x96/E0F2FE/0C4A6E?text=SMKZ1" alt="Logo Sekolah" class="w-16 h-16 rounded-2xl object-cover border border-royal-200 bg-white" />
+              <div>
+                <h4 class="font-display text-base font-bold text-ink-900">🏫 Logo Rasmi SMK Zainab 1</h4>
+                <p class="text-xs text-ink-500">Dipaparkan pada header &amp; semua borang PDF</p>
               </div>
+            </div>
+            <div class="flex gap-2">
+              <input type="url" id="admin-school-logo-url" placeholder="Pautan URL gambar logo..." class="flex-1 rounded-xl border border-royal-200 bg-white px-3 py-1.5 text-xs" />
+              <button type="button" onclick="saveLogoUrl('school')" class="px-3 py-1.5 rounded-xl bg-royal-600 text-white text-xs font-bold cursor-pointer">Simpan URL</button>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <input type="file" accept="image/*" onchange="handleLogoUpload(event, 'school')" class="text-xs" />
+              <button type="button" onclick="resetLogoDefault('school')" class="text-xs font-bold text-royal-700 hover:underline cursor-pointer">Set Semula</button>
             </div>
           </div>
 
-          <div class="blue-cream-card rounded-3xl p-5 space-y-4">
-            <div class="flex items-center justify-between">
-              <h3 class="font-display text-base font-bold text-ink-900">⚜️ Logo Pandu Puteri Malaysia</h3>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-royal-100 text-royal-700">Unit &amp; Laporan</span>
-            </div>
-            <div class="flex items-start gap-4">
-              <img id="admin-prev-unit-logo" src="https://placehold.co/96x96/FFFBF2/2563EB?text=PPM" alt="Pratonton Logo Unit" onerror="this.onerror=null;this.src='https://placehold.co/96x96/FFFBF2/2563EB?text=PPM';" class="w-20 h-20 rounded-2xl object-cover border-2 border-royal-200 bg-white shrink-0" />
-              <div class="space-y-2.5 flex-1">
-                <div class="flex gap-1.5">
-                  <input type="url" id="admin-unit-logo-url" placeholder="Tampal pautan gambar / Google Drive..." class="flex-1 rounded-xl border border-royal-200 bg-white px-2.5 py-1.5 text-xs" />
-                  <button type="button" onclick="saveLogoUrl('unit')" class="px-3 py-1.5 rounded-xl bg-royal-600 hover:bg-royal-700 text-white text-xs font-bold cursor-pointer whitespace-nowrap">
-                    💾 Simpan
-                  </button>
-                </div>
-                <input type="file" accept="image/*" onchange="handleLogoUpload(event, 'unit')" class="block w-full text-xs text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-royal-100 file:text-royal-900 cursor-pointer" />
-                <button type="button" onclick="resetLogoDefault('unit')" class="text-xs font-semibold text-ink-500 hover:text-ink-900 underline cursor-pointer">
-                  Kembalikan logo asal
-                </button>
+          <div class="blue-cream-card rounded-3xl p-5 space-y-3">
+            <div class="flex items-center gap-3">
+              <img id="admin-prev-unit-logo" src="https://placehold.co/96x96/FFFBEB/0284C7?text=PPM" alt="Logo Unit" class="w-16 h-16 rounded-2xl object-cover border border-royal-200 bg-white" />
+              <div>
+                <h4 class="font-display text-base font-bold text-ink-900">🌸 Logo Pandu Puteri Malaysia</h4>
+                <p class="text-xs text-ink-500">Dipaparkan pada header &amp; semua borang PDF</p>
               </div>
+            </div>
+            <div class="flex gap-2">
+              <input type="url" id="admin-unit-logo-url" placeholder="Pautan URL gambar logo..." class="flex-1 rounded-xl border border-royal-200 bg-white px-3 py-1.5 text-xs" />
+              <button type="button" onclick="saveLogoUrl('unit')" class="px-3 py-1.5 rounded-xl bg-royal-600 text-white text-xs font-bold cursor-pointer">Simpan URL</button>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <input type="file" accept="image/*" onchange="handleLogoUpload(event, 'unit')" class="text-xs" />
+              <button type="button" onclick="resetLogoDefault('unit')" class="text-xs font-bold text-royal-700 hover:underline cursor-pointer">Set Semula</button>
             </div>
           </div>
         </div>
@@ -2541,11 +2107,6 @@
         }
       },
 
-      posterAI: {
-        bgImageUrl: '',
-        renderMode: 'full_ai'
-      },
-
       advisors: [
         { id: 'adv-1', name: 'Pn. Hjh. Rohani binti Ismail', ic: '780412-03-5214', ppId: 'GURU-PP-Z1-01', phone: '013-942 8810', role: 'Ketua Guru Penasihat', groupTag: 'Ketua & Penyelaras', photo: 'https://placehold.co/120x120/E0F2FE/0C4A6E?text=GP1' },
         { id: 'adv-2', name: 'Cik Nurul Huda binti Ahmad', ic: '860918-03-5412', ppId: 'GURU-PP-Z1-02', phone: '019-912 3401', role: 'Setiausaha Guru Penasihat', groupTag: 'Bunga Melur', photo: 'https://placehold.co/120x120/FFFBEB/0284C7?text=GP2' },
@@ -2935,9 +2496,6 @@
         refreshReportAndPoster();
         if (state.reportTemplateType === 'weekly') refreshWeeklyReportPreview();
         renderSavedReportsHistory();
-        if (state.reportDisplayMode === 'poster') {
-          syncPosterFromCurrentReport(true);
-        }
       }
       if (tabId === 'fees') renderFeesTable();
       if (tabId === 'involvement') renderInvolvementTable();
@@ -3588,73 +3146,144 @@
       document.getElementById('wout-sig-adv').textContent = `(${data.sigAdvisor})`;
       document.getElementById('wout-sig-chair').textContent = `(${data.sigChairman})`;
       document.getElementById('wout-sig-pk').textContent = `(${data.sigPkKoko})`;
+      updateGeminiPromptPreviewBox();
     }
 
     function saveWeeklyReportToHistory() {
       refreshWeeklyReportPreview();
       const w = state.selectedWeek || 1;
-      const data = JSON.parse(JSON.stringify(state.weeklyReports[w]));
+      const wk = state.weeklyReports[w];
       const nowLabel = new Date().toLocaleString('ms-MY', {
         day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
       });
 
-      const newWeeklyEntry = {
-        id: 'rep-w-' + Date.now(),
+      const entry = {
+        id: 'rep-hist-weekly-' + Date.now(),
         kind: 'weekly',
         week: w,
         generatedAt: nowLabel,
-        title: `Laporan Aktiviti Mingguan ${w} — ${data.activity || 'Perjumpaan Mingguan'}`,
-        dateLabel: data.datetime || '-',
-        placeLabel: data.place || '-',
-        summaryText: `Minggu ${w} • Kehadiran: ${data.attendance || '-'} • Setiausaha: ${data.secretary || '-'}`,
-        weeklyData: data
+        title: `Laporan Aktiviti Mingguan ${w} — ${wk.activity || 'Perjumpaan Mingguan'}`,
+        dateLabel: wk.datetime || '-',
+        placeLabel: wk.place || '-',
+        summaryText: `Jumlah Kehadiran: ${wk.attendance || '-'} • ${wk.kbat || ''}`,
+        weeklyData: JSON.parse(JSON.stringify(wk))
       };
-      state.savedReports.unshift(newWeeklyEntry);
-
+      state.savedReports.unshift(entry);
       renderSavedReportsHistory();
-      postToGoogleSheets({ action: 'saveReport', report: newWeeklyEntry });
-      showToast(`Laporan Aktiviti Mingguan ${w} disimpan ke Sejarah Laporan!`, 'success');
+      postToGoogleSheets({ action: 'saveReport', report: entry });
+      showToast(`Laporan Mingguan ${w} disimpan ke Sejarah Laporan!`, 'success');
     }
 
     function setReportDisplayMode(mode) {
       state.reportDisplayMode = mode;
-      const isOfficial = mode === 'official';
-      const isHistory = mode === 'history';
-      const isPoster = mode === 'poster';
-
-      const offBtn = document.getElementById('mode-btn-official');
-      const histBtn = document.getElementById('mode-btn-history');
-      const posterBtn = document.getElementById('mode-btn-poster');
-
-      if (offBtn) {
-        offBtn.className = isOfficial
-          ? 'px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer bg-royal-600 text-white'
-          : 'px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-ink-700 hover:text-ink-900';
+      const isHist = mode === 'history';
+      const offBtn = document.getElementById('rep-disp-btn-official');
+      const histBtn = document.getElementById('rep-disp-btn-history');
+      if (offBtn && histBtn) {
+        offBtn.className = !isHist
+          ? 'px-3.5 py-2 rounded-2xl text-xs font-bold bg-royal-600 text-white cursor-pointer'
+          : 'px-3.5 py-2 rounded-2xl text-xs font-bold bg-white text-ink-700 border border-royal-200 cursor-pointer';
+        histBtn.className = isHist
+          ? 'px-3.5 py-2 rounded-2xl text-xs font-bold bg-royal-600 text-white cursor-pointer'
+          : 'px-3.5 py-2 rounded-2xl text-xs font-bold bg-white text-ink-700 border border-royal-200 cursor-pointer';
       }
-      if (histBtn) {
-        histBtn.className = isHistory
-          ? 'px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 bg-royal-600 text-white'
-          : 'px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 text-ink-700 hover:text-ink-900';
-      }
-      if (posterBtn) {
-        posterBtn.className = isPoster
-          ? 'px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1 bg-royal-600 text-white'
-          : 'px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1 text-ink-700 hover:text-ink-900';
+      document.getElementById('printable-report-container')?.classList.toggle('hidden', isHist);
+      document.getElementById('report-history-panel')?.classList.toggle('hidden', !isHist);
+      if (isHist) renderSavedReportsHistory();
+    }
+
+    function buildGeminiPosterPromptText() {
+      let tajuk = '';
+      let subTajuk = '';
+      let tarikhMasa = '';
+      let lokasi = '';
+
+      if (state.reportTemplateType === 'weekly') {
+        const w = state.selectedWeek || 1;
+        const wk = state.weeklyReports[w] || {};
+        tajuk = (wk.activity || 'PERJUMPAAN PANDU PUTERI').toUpperCase();
+        subTajuk = `KALI KE ${w}`;
+        tarikhMasa = wk.datetime || '18 NOV 2026 / 2.30 - 4.30 PM';
+        lokasi = (wk.place || 'DATARAN SMK ZAINAB 1').toUpperCase();
+      } else {
+        const r = state.report || {};
+        tajuk = (r.program || 'PERJUMPAAN PANDU PUTERI').toUpperCase();
+        subTajuk = 'UNIT BERUNIFORM';
+        tarikhMasa = r.tarikh || '18 NOV 2026';
+        lokasi = (r.tempat || 'SMK ZAINAB 1').toUpperCase();
       }
 
-      document.getElementById('printable-report-container')?.classList.toggle('hidden', !isOfficial);
-      document.getElementById('saved-reports-history-container')?.classList.toggle('hidden', !isHistory);
-      document.getElementById('poster-ai-container')?.classList.toggle('hidden', !isPoster);
+      return `Buatkan poster hebahan sekolah gaya ilustrasi kartun 2D Malaysia yang ceria dan kemas (nisbah 3:4).
+- Tajuk atas: "SMK ZAINAB 1" dengan tulisan 3D biru gelap berbingkai putih.
+- Dalam bingkai awan putih berjahit putus-putus, tulis tajuk besar berwarna-warni (biru gelap, merah jambu, oren): "${tajuk}" dan reben kuning "${subTajuk}".
+- Latar belakang: Bangunan sekolah Malaysia berwarna krim dengan papan tanda "SMK ZAINAB 1", bendera Malaysia berkibar, langit biru cerah berawan, pokok hijau, dan kapal terbang kertas.
+- Watak: 4 orang pelajar perempuan Melayu bertudung putih memakai uniform Pandu Puteri Malaysia (baju biru, skaf biru-merah, kain biru gelap) tersenyum ceria menunjuk ke arah kad maklumat.
+- Kad maklumat di tengah berbingkai biru dengan ikon bulat berwarna:
+  * TARIKH & MASA: ${tarikhMasa}
+  * LOKASI: ${lokasi}
+  * KEHADIRAN: WAJIB BAGI SEMUA AHLI
+- Sepanduk biru gelap di bawah kad dengan tulisan italik: "Bersama kita aktif, bersatu kita cemerlang!" dan nota pelekat kuning comel di bucu bawah kiri bertulis "Jom aktif dalam Pandu Puteri, bina potensi, capai kejayaan!".`;
+    }
 
-      if (isPoster) {
-        syncAllLogos();
-        syncPosterFromCurrentReport(true);
-        const savedKeyInput = document.getElementById('poster-gemini-api-key');
-        if (savedKeyInput) {
-          savedKeyInput.value = localStorage.getItem('ppm_smkz1_gemini_key') || '';
+    function updateGeminiPromptPreviewBox() {
+      const box = document.getElementById('gemini-prompt-preview');
+      if (box) box.value = buildGeminiPosterPromptText();
+    }
+
+    async function copyTextReliable(text) {
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          copied = true;
         }
+      } catch (e) {
+        copied = false;
       }
-      if (isHistory) renderSavedReportsHistory();
+
+      if (!copied) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '0';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, 99999);
+        try {
+          copied = document.execCommand('copy');
+        } catch (err) {
+          copied = false;
+        }
+        document.body.removeChild(ta);
+      }
+      return copied;
+    }
+
+    async function copyPosterPromptOnly() {
+      const promptText = buildGeminiPosterPromptText();
+      updateGeminiPromptPreviewBox();
+      const ok = await copyTextReliable(promptText);
+      if (ok) {
+        showToast('Prompt poster berjaya disalin! Sedia untuk ditampal (Paste) di Gemini.', 'success');
+      } else {
+        const box = document.getElementById('gemini-prompt-preview');
+        if (box) { box.focus(); box.select(); }
+        showToast('Sila tekan Ctrl+C / Copy pada kotak teks prompt di bawah.', 'warning');
+      }
+    }
+
+    async function copyPromptAndOpenGemini() {
+      const promptText = buildGeminiPosterPromptText();
+      updateGeminiPromptPreviewBox();
+      await copyTextReliable(promptText);
+      showToast('Prompt poster disalin! Membuka Gemini — cuma tekan Paste (Ctrl+V).', 'success');
+      setTimeout(() => {
+        window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
+      }, 220);
     }
 
     function syncReportForm() {
@@ -3671,6 +3300,7 @@
       document.getElementById('rf-disediakan').value = r.disediakan || '';
       document.getElementById('rf-disemak').value = r.disemak || '';
       renderReportPhotoChips();
+      updateGeminiPromptPreviewBox();
     }
 
     function refreshReportAndPoster() {
@@ -3697,6 +3327,7 @@
       document.getElementById('out-pencapaian').textContent = state.report.pencapaian;
       document.getElementById('out-disediakan').textContent = state.report.disediakan;
       document.getElementById('out-disemak').textContent = state.report.disemak;
+      updateGeminiPromptPreviewBox();
 
       const photoGrid = document.getElementById('out-photo-grid');
       const photos = state.report.photos || [];
@@ -3938,417 +3569,6 @@
       document.body.classList.remove('print-mode-report', 'print-mode-att12', 'print-mode-org');
       document.body.classList.add('print-mode-report');
       setTimeout(() => window.print(), 140);
-    }
-
-    function savePosterGeminiKey(val) {
-      const trimmed = (val || '').trim();
-      if (trimmed) {
-        localStorage.setItem('ppm_smkz1_gemini_key', trimmed);
-        showToast('Kunci API Gemini disimpan untuk sesi pelayar ini.', 'success');
-      } else {
-        localStorage.removeItem('ppm_smkz1_gemini_key');
-      }
-    }
-
-    function syncPosterFromCurrentReport(silent = false) {
-      const titleInput = document.getElementById('poster-title-input');
-      const badgeInput = document.getElementById('poster-badge-input');
-      const dtInput = document.getElementById('poster-datetime-input');
-      const placeInput = document.getElementById('poster-place-input');
-      const hlInput = document.getElementById('poster-highlight-input');
-
-      if (state.reportTemplateType === 'weekly') {
-        const w = state.selectedWeek || 1;
-        const wk = state.weeklyReports[w] || {};
-        if (titleInput) titleInput.value = wk.activity || `Perjumpaan Mingguan ${w}`;
-        if (badgeInput) badgeInput.value = `PERJUMPAAN MINGGUAN ${w}`;
-        if (dtInput) dtInput.value = wk.datetime || '-';
-        if (placeInput) placeInput.value = wk.place || 'SMK Zainab 1';
-        if (hlInput && wk.other) hlInput.value = wk.other;
-      } else {
-        const r = state.report || {};
-        if (titleInput) titleInput.value = r.program || 'Aktiviti Pandu Puteri';
-        if (badgeInput) badgeInput.value = 'PROGRAM UNIT BERUNIFORM';
-        if (dtInput) dtInput.value = r.tarikh || '-';
-        if (placeInput) placeInput.value = r.tempat || 'SMK Zainab 1';
-        if (hlInput && r.pencapaian) hlInput.value = r.pencapaian;
-      }
-
-      renderPosterPreview();
-      if (!silent) {
-        showToast('Maklumat poster disegerakkan daripada laporan semasa.', 'info');
-      }
-    }
-
-    function renderPosterPreview() {
-      const title = document.getElementById('poster-title-input')?.value || 'Aktiviti Pandu Puteri';
-      const badge = document.getElementById('poster-badge-input')?.value || 'PERJUMPAAN MINGGUAN';
-      const dt = document.getElementById('poster-datetime-input')?.value || '-';
-      const place = document.getElementById('poster-place-input')?.value || 'SMK Zainab 1';
-      const hl = document.getElementById('poster-highlight-input')?.value || '';
-      const theme = document.getElementById('poster-theme-select')?.value || 'royal';
-      const ratio = document.getElementById('poster-ratio-select')?.value || '3:4';
-
-      const outTitle = document.getElementById('poster-out-title');
-      const outBadge = document.getElementById('poster-out-badge');
-      const outDt = document.getElementById('poster-out-datetime');
-      const outPlace = document.getElementById('poster-out-place');
-      const outHl = document.getElementById('poster-out-highlight');
-
-      if (outTitle) outTitle.textContent = title;
-      if (outBadge) outBadge.textContent = badge;
-      if (outDt) outDt.textContent = dt;
-      if (outPlace) outPlace.textContent = place;
-      if (outHl) outHl.textContent = hl;
-
-      const card = document.getElementById('poster-live-card');
-      if (card) {
-        const ratioCls =
-          ratio === '1:1' ? 'aspect-square' : ratio === '9:16' ? 'aspect-[9/16]' : 'aspect-[3/4]';
-        const gradCls =
-          theme === 'blush'
-            ? 'from-[#7E57C2] via-[#B5658A] to-[#4A154B]'
-            : theme === 'emerald'
-            ? 'from-[#065F46] via-[#115E59] to-[#1E3A8A]'
-            : 'from-[#1E3A8A] via-[#3B4D7A] to-[#6D286E]';
-        card.className = `relative rounded-3xl overflow-hidden shadow-xl border-2 border-royal-200 ${ratioCls} flex flex-col justify-between p-6 text-white bg-gradient-to-br ${gradCls}`;
-      }
-    }
-
-    function setPosterRenderMode(mode) {
-      state.posterAI.renderMode = mode;
-      const isFullAI = mode === 'full_ai';
-
-      const fullBtn = document.getElementById('poster-mode-fullai-btn');
-      const ovBtn = document.getElementById('poster-mode-overlay-btn');
-      if (fullBtn && ovBtn) {
-        fullBtn.className = isFullAI
-          ? 'px-3 py-2 rounded-xl font-bold bg-royal-600 text-white text-left cursor-pointer'
-          : 'px-3 py-2 rounded-xl font-bold bg-royal-50 text-ink-700 hover:bg-royal-100 text-left cursor-pointer';
-        ovBtn.className = !isFullAI
-          ? 'px-3 py-2 rounded-xl font-bold bg-royal-600 text-white text-left cursor-pointer'
-          : 'px-3 py-2 rounded-xl font-bold bg-royal-50 text-ink-700 hover:bg-royal-100 text-left cursor-pointer';
-      }
-
-      const showOverlayText = !isFullAI || !state.posterAI.bgImageUrl;
-      document.getElementById('poster-overlay-scrim')?.classList.toggle('hidden', !showOverlayText);
-      document.getElementById('poster-overlay-header')?.classList.toggle('hidden', !showOverlayText);
-      document.getElementById('poster-overlay-body')?.classList.toggle('hidden', !showOverlayText);
-      document.getElementById('poster-overlay-footer')?.classList.toggle('hidden', !showOverlayText);
-
-      const bgImg = document.getElementById('poster-ai-bg-img');
-      if (bgImg && state.posterAI.bgImageUrl) {
-        bgImg.className = showOverlayText
-          ? 'absolute inset-0 w-full h-full object-cover opacity-45 pointer-events-none'
-          : 'absolute inset-0 w-full h-full object-cover opacity-100 pointer-events-none';
-      }
-    }
-
-    function applyPosterBackgroundUrl(imgSrc, statusMsg) {
-      const bgImg = document.getElementById('poster-ai-bg-img');
-      const statusText = document.getElementById('poster-ai-status-text');
-      state.posterAI.bgImageUrl = imgSrc || '';
-      if (bgImg) {
-        if (imgSrc) {
-          bgImg.src = imgSrc;
-          bgImg.classList.remove('hidden');
-        } else {
-          bgImg.src = '';
-          bgImg.classList.add('hidden');
-        }
-      }
-      setPosterRenderMode(state.posterAI.renderMode || 'full_ai');
-      if (statusText && statusMsg) {
-        statusText.textContent = statusMsg;
-      }
-    }
-
-    async function handlePosterCustomBgUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      try {
-        const compressed = await compressImageFile(file, 900, 0.82);
-        state.posterAI.renderMode = 'overlay';
-        applyPosterBackgroundUrl(compressed, '✅ Foto aktiviti berjaya digunakan sebagai latar poster!');
-        showToast('Foto latar poster berjaya dimuat naik!', 'success');
-      } catch (err) {
-        showToast('Gagal membaca fail gambar latar.', 'warning');
-      }
-    }
-
-    function useReportPhotoAsPosterBg() {
-      const photos = state.report?.photos || [];
-      if (photos.length === 0) {
-        showToast('Tiada gambar dalam Laporan Aktiviti semasa. Sila muat naik foto latar.', 'warning');
-        return;
-      }
-      state.posterAI.renderMode = 'overlay';
-      applyPosterBackgroundUrl(photos[0].src, `✅ Menggunakan foto laporan: "${photos[0].caption}"`);
-      showToast('Foto pertama daripada laporan digunakan sebagai latar poster!', 'success');
-    }
-
-    function clearPosterBgImage() {
-      applyPosterBackgroundUrl('', 'Poster ditetapkan semula.');
-      showToast('Poster ditetapkan semula.', 'info');
-    }
-
-    function extractInlineBase64FromDataUrl(dataUrl) {
-      if (!dataUrl || !dataUrl.startsWith('data:image/')) return null;
-      const match = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
-      if (!match) return null;
-      return { mimeType: match[1], data: match[2] };
-    }
-
-    async function generateAIPosterVisual() {
-      const btn = document.getElementById('btn-generate-ai-poster');
-      const statusText = document.getElementById('poster-ai-status-text');
-      const title = (document.getElementById('poster-title-input')?.value || 'PERJUMPAAN PANDU PUTERI').trim();
-      const badge = (document.getElementById('poster-badge-input')?.value || 'PERJUMPAAN MINGGUAN').trim();
-      const dt = (document.getElementById('poster-datetime-input')?.value || '18 NOVEMBER 2026').trim();
-      const place = (document.getElementById('poster-place-input')?.value || 'DATARAN SMK ZAINAB 1').trim();
-      const hl = (document.getElementById('poster-highlight-input')?.value || 'KEHADIRAN WAJIB BAGI SEMUA AHLI').trim();
-      const uniformChoice = document.getElementById('poster-uniform-select')?.value || 'pandu_puteri';
-      const styleChoice = document.getElementById('poster-ai-style')?.value || 'school_cartoon';
-      const ratio = document.getElementById('poster-ratio-select')?.value || '3:4';
-
-      const uniformDescMap = {
-        pandu_puteri: '4 cheerful Malaysian secondary school girls wearing neat white headscarves (tudung) and official Malaysian Girl Guides (Pandu Puteri) blue uniforms with trefoil scarf and badges',
-        baju_kurung: '4 cheerful Malaysian secondary school girls wearing neat white headscarves (tudung), white baju kurung tops, and light blue patterned kain sarung skirts holding books',
-        tshirt_unit: '4 cheerful Malaysian secondary school girls wearing neat white headscarves (tudung) and Girl Guides co-curricular t-shirts'
-      };
-
-      const styleDescMap = {
-        school_cartoon: 'vibrant, clean 2D Malaysian educational vector-cartoon poster illustration, bright sky blue background with lush green trees, Malaysian secondary school building labeled "SMK ZAINAB" with a Malaysian flag on a pole, cute decorative stars, paper airplane, books, and speech bubbles',
-        watercolor: 'charming pastel watercolor and clean 2D editorial illustration with floral borders, Malaysian school setting, bright sky blue and cream tones',
-        scout: 'cheerful Malaysian Girl Guides camp and co-curricular 2D vector illustration with school building, trees, trefoil emblems, and bright sky'
-      };
-
-      const isFullAI = state.posterAI.renderMode === 'full_ai';
-      const prompt = isFullAI
-        ? `Design a complete, eye-catching Malaysian school event announcement poster in ${styleDescMap[styleChoice] || styleDescMap.school_cartoon}.
-LAYOUT & COMPOSITION:
-- Top left: Place the school crest/emblem cleanly.
-- Top & Upper Center: Bold, playful 3D-style Malay typography inside a white cloud-shaped badge with dashed blue border:
-  Header text: "SMK ZAINAB 1"
-  Main big title in bold blue and pink 3D letters: "${title.toUpperCase()}"
-  Yellow ribbon banner below title: "${badge.toUpperCase()}"
-- Center Vertical Info Card (rounded cream-white box with blue border and circular icons):
-  1. Calendar icon + "TARIKH / MASA": "${dt}"
-  2. Location pin icon + "LOKASI": "${place}"
-  3. Group/Check icon + "MAKLUMAT": "${hl}"
-- Bottom & Sides: ${uniformDescMap[uniformChoice] || uniformDescMap.pandu_puteri} standing happily on both sides gesturing toward the info card, plus a small bottom-left sticky-note quote box saying "Bersama kita aktif, bersatu kita cemerlang!".
-Ensure all Malay text is spelled accurately, crisp, and highly legible.`
-        : `Create an aesthetic poster background illustration in ${styleDescMap[styleChoice] || styleDescMap.school_cartoon} with ${uniformDescMap[uniformChoice] || uniformDescMap.pandu_puteri} at the bottom corners, leaving a clean open space in the middle for text overlay. Do not include any text or words.`;
-
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = '⏳ Menjana Poster AI...';
-      }
-      if (statusText) statusText.textContent = 'Sedang melukis poster penuh AI (watak, tipografi & susun atur sekolah)...';
-
-      const userSavedKey = (document.getElementById('poster-gemini-api-key')?.value || localStorage.getItem('ppm_smkz1_gemini_key') || '').trim();
-      const apiKey = userSavedKey || '';
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
-
-      const parts = [{ text: prompt }];
-      const schoolInline = extractInlineBase64FromDataUrl(state.logos?.school);
-      const unitInline = extractInlineBase64FromDataUrl(state.logos?.unit);
-      if (isFullAI && schoolInline) {
-        parts.push({ inlineData: schoolInline });
-      }
-      if (isFullAI && unitInline) {
-        parts.push({ inlineData: unitInline });
-      }
-
-      const payload = {
-        contents: [{ role: 'user', parts }],
-        generationConfig: {
-          responseModalities: ['IMAGE'],
-          imageConfig: { aspectRatio: ratio }
-        }
-      };
-
-      let delay = 1000;
-      for (let attempt = 0; attempt < 3; attempt += 1) {
-        try {
-          const response = await fetch(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          if (!response.ok) {
-            const errJson = await response.json().catch(() => ({}));
-            throw new Error(errJson?.error?.message || `HTTP ${response.status}`);
-          }
-          const result = await response.json();
-          const part = result?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
-          if (part && part.inlineData?.data) {
-            const imageUrl = `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}`;
-            applyPosterBackgroundUrl(imageUrl, '✅ Poster Ilustrasi AI berjaya dijana! Klik Muat Turun Poster (PNG) untuk simpan.');
-            showToast('Poster Ilustrasi AI berjaya dijana!', 'success');
-            if (btn) {
-              btn.disabled = false;
-              btn.textContent = '✨ Jana Poster Ilustrasi AI';
-            }
-            return;
-          }
-          throw new Error('Tiada data imej dikembalikan');
-        } catch (err) {
-          if (attempt === 2) {
-            const needKeyHint = !apiKey
-              ? 'Masukkan Kunci API Gemini di atas (jika dibuka di luar Preview), atau tukar ke Mod Kad Teks + Foto Aktiviti.'
-              : `Ralat API (${err.message}). Sila semak Kunci API Gemini anda.`;
-            if (statusText) statusText.textContent = `⚠️ ${needKeyHint}`;
-            showToast('Perlu Kunci API Gemini jika dibuka di GitHub/luar Preview.', 'info');
-            if (btn) {
-              btn.disabled = false;
-              btn.textContent = '✨ Jana Poster Ilustrasi AI';
-            }
-            return;
-          }
-          await new Promise((r) => setTimeout(r, delay));
-          delay *= 2;
-        }
-      }
-    }
-
-    async function downloadPosterAsPNG() {
-      if (state.posterAI.renderMode === 'full_ai' && state.posterAI.bgImageUrl) {
-        const titleSlug = (document.getElementById('poster-title-input')?.value || 'Poster_Pandu_Puteri')
-          .replace(/[^a-zA-Z0-9]+/g, '_')
-          .slice(0, 32);
-        const link = document.createElement('a');
-        link.download = `${titleSlug}.png`;
-        link.href = state.posterAI.bgImageUrl;
-        link.click();
-        showToast('Poster ilustrasi penuh berjaya dimuat turun!', 'success');
-        return;
-      }
-
-      const title = document.getElementById('poster-title-input')?.value || 'Aktiviti Pandu Puteri';
-      const badge = document.getElementById('poster-badge-input')?.value || 'SOROTAN AKTIVITI UNIT';
-      const dt = document.getElementById('poster-datetime-input')?.value || '-';
-      const place = document.getElementById('poster-place-input')?.value || 'SMK Zainab 1';
-      const hl = document.getElementById('poster-highlight-input')?.value || '';
-      const theme = document.getElementById('poster-theme-select')?.value || 'royal';
-      const ratio = document.getElementById('poster-ratio-select')?.value || '3:4';
-
-      const canvas = document.createElement('canvas');
-      canvas.width = 1080;
-      canvas.height = ratio === '1:1' ? 1080 : ratio === '9:16' ? 1920 : 1440;
-      const ctx = canvas.getContext('2d');
-
-      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      if (theme === 'blush') {
-        grad.addColorStop(0, '#7E57C2');
-        grad.addColorStop(0.5, '#B5658A');
-        grad.addColorStop(1, '#4A154B');
-      } else if (theme === 'emerald') {
-        grad.addColorStop(0, '#065F46');
-        grad.addColorStop(0.5, '#115E59');
-        grad.addColorStop(1, '#1E3A8A');
-      } else {
-        grad.addColorStop(0, '#1E3A8A');
-        grad.addColorStop(0.5, '#3B4D7A');
-        grad.addColorStop(1, '#6D286E');
-      }
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      if (state.posterAI.bgImageUrl) {
-        await new Promise((resolve) => {
-          const img = new Image();
-          img.onload = () => {
-            ctx.save();
-            ctx.globalAlpha = 0.42;
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            ctx.restore();
-            resolve();
-          };
-          img.onerror = () => resolve();
-          img.src = state.posterAI.bgImageUrl;
-        });
-      }
-
-      const darkOverlay = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      darkOverlay.addColorStop(0, 'rgba(15, 23, 42, 0.42)');
-      darkOverlay.addColorStop(0.5, 'rgba(15, 23, 42, 0.28)');
-      darkOverlay.addColorStop(1, 'rgba(15, 23, 42, 0.78)');
-      ctx.fillStyle = darkOverlay;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      const pad = 84;
-      ctx.fillStyle = '#FCD34D';
-      ctx.beginPath();
-      ctx.roundRect(pad, pad, 420, 54, 27);
-      ctx.fill();
-
-      ctx.fillStyle = '#0F172A';
-      ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(badge.toUpperCase().slice(0, 32), pad + 26, pad + 35);
-
-      ctx.fillStyle = '#FDE68A';
-      ctx.font = '700 26px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('PERSATUAN PANDU PUTERI MALAYSIA • SMK ZAINAB 1', pad, canvas.height * 0.34);
-
-      function wrapCanvasText(text, x, y, maxWidth, lineHeight, maxLines) {
-        const words = String(text || '').split(/\s+/);
-        let line = '';
-        let curY = y;
-        let lineCount = 0;
-        for (let n = 0; n < words.length; n += 1) {
-          const testLine = line + words[n] + ' ';
-          if (ctx.measureText(testLine).width > maxWidth && n > 0) {
-            ctx.fillText(line.trim(), x, curY);
-            line = words[n] + ' ';
-            curY += lineHeight;
-            lineCount += 1;
-            if (lineCount >= maxLines) break;
-          } else {
-            line = testLine;
-          }
-        }
-        if (lineCount < maxLines && line.trim()) {
-          ctx.fillText(line.trim(), x, curY);
-          curY += lineHeight;
-        }
-        return curY;
-      }
-
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 62px Fraunces, Georgia, serif';
-      const afterTitleY = wrapCanvasText(title, pad, canvas.height * 0.41, canvas.width - pad * 2, 76, 4);
-
-      const boxY = afterTitleY + 24;
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
-      ctx.beginPath();
-      ctx.roundRect(pad, boxY, canvas.width - pad * 2, 220, 32);
-      ctx.fill();
-
-      ctx.fillStyle = '#F8FAFC';
-      ctx.font = '500 30px "Plus Jakarta Sans", sans-serif';
-      wrapCanvasText(hl, pad + 34, boxY + 54, canvas.width - pad * 2 - 68, 42, 4);
-
-      const footY = canvas.height - pad - 85;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(pad, footY - 35);
-      ctx.lineTo(canvas.width - pad, footY - 35);
-      ctx.stroke();
-
-      ctx.fillStyle = '#FEF3C7';
-      ctx.font = '700 30px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(`📅  ${dt}`, pad, footY + 12);
-
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillText(`📍  ${place}`, pad, footY + 62);
-
-      const link = document.createElement('a');
-      link.download = `Poster_PanduPuteri_${title.replace(/[^a-zA-Z0-9]+/g, '_').slice(0, 28)}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      showToast('Poster media berjaya dimuat turun sebagai PNG!', 'success');
     }
 
     // =========================================================================
