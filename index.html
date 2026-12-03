@@ -911,9 +911,15 @@
                 🗂️ Sejarah Laporan (<span id="saved-reports-count-badge">2</span>)
               </button>
             </div>
-            <button type="button" onclick="printActiveReportMode()" class="px-3.5 py-2 rounded-2xl bg-royal-900 hover:bg-royal-700 text-white text-xs font-bold cursor-pointer">
-              🖨️ Cetak / PDF
-            </button>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <select id="report-print-orientation" aria-label="Orientasi Cetakan Laporan" class="rounded-2xl border border-royal-200 bg-white px-3 py-2 text-xs font-bold text-royal-900 cursor-pointer">
+                <option value="portrait" selected>📄 Portrait (Menegak)</option>
+                <option value="landscape">🖼️ Landscape (Melintang)</option>
+              </select>
+              <button type="button" onclick="printActiveReportMode()" class="px-3.5 py-2 rounded-2xl bg-royal-900 hover:bg-royal-700 text-white text-xs font-bold cursor-pointer">
+                🖨️ Cetak / PDF
+              </button>
+            </div>
           </div>
 
           <!-- OFFICIAL REPORT PRINTABLE SHEET -->
@@ -3647,6 +3653,19 @@
       }
       document.body.classList.remove('print-mode-report', 'print-mode-att12', 'print-mode-org');
       document.body.classList.add('print-mode-report');
+
+      const orientation = document.getElementById('report-print-orientation')?.value || 'portrait';
+      let dynamicPageStyle = document.getElementById('dynamic-print-page-style');
+      if (!dynamicPageStyle) {
+        dynamicPageStyle = document.createElement('style');
+        dynamicPageStyle.id = 'dynamic-print-page-style';
+        document.head.appendChild(dynamicPageStyle);
+      }
+      dynamicPageStyle.textContent =
+        orientation === 'landscape'
+          ? '@page { size: A4 landscape; margin: 8mm; }'
+          : '@page { size: A4 portrait; margin: 10mm; }';
+
       setTimeout(() => window.print(), 140);
     }
 
