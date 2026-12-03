@@ -1019,7 +1019,7 @@
         <div class="blue-cream-card rounded-3xl p-5">
           <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">✅ Sudah Bayar</span>
           <p id="fee-paid-count" class="font-display text-3xl font-bold text-emerald-900 mt-2">0 Ahli</p>
-          <p class="text-xs text-ink-500 mt-1">Yuran tahunan RM25 selesai</p>
+          <p id="fee-rate-subtitle" class="text-xs text-ink-500 mt-1">Yuran tahunan RM10 selesai</p>
         </div>
         <div class="blue-cream-card rounded-3xl p-5">
           <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800">⏳ Bayaran Separa</span>
@@ -1057,6 +1057,14 @@
             <option value="amount_desc">Susun: Jumlah Tertinggi</option>
             <option value="status_asc">Susun: Belum Bayar Dahulu</option>
           </select>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 bg-royal-50 border border-royal-200 rounded-2xl px-3.5 py-2">
+          <label for="fee-rate-input" class="text-xs font-extrabold text-royal-900">🏷️ Kadar Yuran Tahunan (RM):</label>
+          <input type="number" id="fee-rate-input" min="1" max="500" step="1" value="10" class="w-20 rounded-xl border border-royal-200 bg-white px-2.5 py-1 text-xs font-extrabold text-center text-ink-900" />
+          <button type="button" onclick="updateAnnualFeeRate()" class="px-3 py-1.5 rounded-xl bg-royal-600 hover:bg-royal-700 text-white text-xs font-bold cursor-pointer">
+            💾 Kemaskini Kadar
+          </button>
         </div>
       </div>
 
@@ -1796,7 +1804,8 @@
           flowerPatrols: state.flowerPatrols,
           attendanceMap: state.attendanceMap,
           attendanceNotes: state.attendanceNotes,
-          attendance12Weeks: state.attendance12Weeks
+          attendance12Weeks: state.attendance12Weeks,
+          annualFeeRate: state.annualFeeRate
         };
         localStorage.setItem(STORAGE_KEY_LOCAL_STATE, JSON.stringify(snapshot));
       } catch (err) {
@@ -1822,6 +1831,7 @@
         if (d.attendanceMap && typeof d.attendanceMap === 'object') state.attendanceMap = d.attendanceMap;
         if (d.attendanceNotes && typeof d.attendanceNotes === 'object') state.attendanceNotes = d.attendanceNotes;
         if (d.attendance12Weeks && typeof d.attendance12Weeks === 'object') state.attendance12Weeks = d.attendance12Weeks;
+        if (Number(d.annualFeeRate) > 0) state.annualFeeRate = Number(d.annualFeeRate);
         return true;
       } catch (err) {
         console.warn('Gagal baca localStorage:', err);
@@ -2100,6 +2110,7 @@
       activeAdvisorModalId: null,
       rolloverSnapshots: [],
       rolloverLogs: [],
+      annualFeeRate: 10,
       weeklyReports: createInitialWeeklyReports(),
 
       attendance12Weeks: {
@@ -2187,13 +2198,13 @@
       ],
 
       students: [
-        { id: 'st-1', name: 'Nurul Aisyah binti Kamarul', ic: '100314-03-0122', ppId: 'PPM-KB-101', form: 'Tingkatan 4', status: 'Aktif', patrol: 'Bunga Melur', avatar: 'https://placehold.co/120x120/EAF3FC/1E3A8A?text=NA', pastPresent: 9, pastTotal: 10, feeStatus: 'Sudah Bayar', feeAmount: 25, feeDate: '2026-03-12' },
-        { id: 'st-2', name: 'Wan Nurul Farhana binti Wan Yusoff', ic: '090721-03-0418', ppId: 'PPM-KB-102', form: 'Tingkatan 5', status: 'Aktif', patrol: 'Bunga Mawar', avatar: 'https://placehold.co/120x120/FFFBF2/2563EB?text=WF', pastPresent: 10, pastTotal: 10, feeStatus: 'Sudah Bayar', feeAmount: 25, feeDate: '2026-02-28' },
-        { id: 'st-3', name: 'Siti Hajar binti Mohd Nor', ic: '101105-03-0296', ppId: 'PPM-KB-103', form: 'Tingkatan 4', status: 'Aktif', patrol: 'Bunga Teratai', avatar: 'https://placehold.co/120x120/EAF3FC/1D4ED8?text=SH', pastPresent: 8, pastTotal: 10, feeStatus: 'Separa', feeAmount: 15, feeDate: '2026-04-10' },
-        { id: 'st-4', name: 'Puteri Balqis binti Shamsul', ic: '110219-03-0188', ppId: 'PPM-KB-104', form: 'Tingkatan 3', status: 'Aktif', patrol: 'Bunga Orkid', avatar: 'https://placehold.co/120x120/FFFBF2/1E3A8A?text=PB', pastPresent: 9, pastTotal: 10, feeStatus: 'Sudah Bayar', feeAmount: 25, feeDate: '2026-03-05' },
+        { id: 'st-1', name: 'Nurul Aisyah binti Kamarul', ic: '100314-03-0122', ppId: 'PPM-KB-101', form: 'Tingkatan 4', status: 'Aktif', patrol: 'Bunga Melur', avatar: 'https://placehold.co/120x120/EAF3FC/1E3A8A?text=NA', pastPresent: 9, pastTotal: 10, feeStatus: 'Sudah Bayar', feeAmount: 10, feeDate: '2026-03-12' },
+        { id: 'st-2', name: 'Wan Nurul Farhana binti Wan Yusoff', ic: '090721-03-0418', ppId: 'PPM-KB-102', form: 'Tingkatan 5', status: 'Aktif', patrol: 'Bunga Mawar', avatar: 'https://placehold.co/120x120/FFFBF2/2563EB?text=WF', pastPresent: 10, pastTotal: 10, feeStatus: 'Sudah Bayar', feeAmount: 10, feeDate: '2026-02-28' },
+        { id: 'st-3', name: 'Siti Hajar binti Mohd Nor', ic: '101105-03-0296', ppId: 'PPM-KB-103', form: 'Tingkatan 4', status: 'Aktif', patrol: 'Bunga Teratai', avatar: 'https://placehold.co/120x120/EAF3FC/1D4ED8?text=SH', pastPresent: 8, pastTotal: 10, feeStatus: 'Separa', feeAmount: 5, feeDate: '2026-04-10' },
+        { id: 'st-4', name: 'Puteri Balqis binti Shamsul', ic: '110219-03-0188', ppId: 'PPM-KB-104', form: 'Tingkatan 3', status: 'Aktif', patrol: 'Bunga Orkid', avatar: 'https://placehold.co/120x120/FFFBF2/1E3A8A?text=PB', pastPresent: 9, pastTotal: 10, feeStatus: 'Sudah Bayar', feeAmount: 10, feeDate: '2026-03-05' },
         { id: 'st-5', name: 'Nadia Syafiqah binti Halim', ic: '120902-03-0340', ppId: 'PPM-KB-105', form: 'Tingkatan 2', status: 'Aktif', patrol: 'Bunga Orkid', avatar: 'https://placehold.co/120x120/EAF3FC/2563EB?text=NS', pastPresent: 9, pastTotal: 10, feeStatus: 'Belum Bayar', feeAmount: 0, feeDate: '-' },
-        { id: 'st-6', name: 'Anis Sofia binti Tariq', ic: '130615-03-0084', ppId: 'PPM-KB-106', form: 'Tingkatan 1', status: 'Aktif', patrol: 'Bunga Melur', avatar: 'https://placehold.co/120x120/FFFBF2/2563EB?text=AS', pastPresent: 8, pastTotal: 10, feeStatus: 'Sudah Bayar', feeAmount: 25, feeDate: '2026-03-20' },
-        { id: 'st-7', name: 'Farahiyah binti Abdullah', ic: '110528-03-0612', ppId: 'PPM-KB-107', form: 'Tingkatan 3', status: 'Aktif', patrol: 'Bunga Mawar', avatar: 'https://placehold.co/120x120/EAF3FC/1E3A8A?text=FA', pastPresent: 10, pastTotal: 10, feeStatus: 'Sudah Bayar', feeAmount: 25, feeDate: '2026-02-20' },
+        { id: 'st-6', name: 'Anis Sofia binti Tariq', ic: '130615-03-0084', ppId: 'PPM-KB-106', form: 'Tingkatan 1', status: 'Aktif', patrol: 'Bunga Melur', avatar: 'https://placehold.co/120x120/FFFBF2/2563EB?text=AS', pastPresent: 8, pastTotal: 10, feeStatus: 'Sudah Bayar', feeAmount: 10, feeDate: '2026-03-20' },
+        { id: 'st-7', name: 'Farahiyah binti Abdullah', ic: '110528-03-0612', ppId: 'PPM-KB-107', form: 'Tingkatan 3', status: 'Aktif', patrol: 'Bunga Mawar', avatar: 'https://placehold.co/120x120/EAF3FC/1E3A8A?text=FA', pastPresent: 10, pastTotal: 10, feeStatus: 'Sudah Bayar', feeAmount: 10, feeDate: '2026-02-20' },
         { id: 'st-8', name: 'Aina Mardhiah binti Zaki', ic: '100909-03-0456', ppId: 'PPM-KB-108', form: 'Tingkatan 4', status: 'Aktif', patrol: 'Bunga Teratai', avatar: 'https://placehold.co/120x120/FFFBF2/1D4ED8?text=AM', pastPresent: 8, pastTotal: 10, feeStatus: 'Belum Bayar', feeAmount: 0, feeDate: '-' }
       ],
 
@@ -2308,6 +2319,11 @@
 
     function getActiveStudents() {
       return (state.students || []).filter((s) => s.status !== 'Arkib');
+    }
+
+    function getAnnualFeeRate() {
+      const r = Number(state.annualFeeRate);
+      return r > 0 ? r : 10;
     }
 
     function getStudentCategoryByForm(formStr) {
@@ -2651,9 +2667,10 @@
 
       const collected = activeList.reduce((sum, s) => sum + (Number(s.feeAmount) || 0), 0);
       const paidCnt = activeList.filter((s) => s.feeStatus === 'Sudah Bayar').length;
+      const feeRate = getAnnualFeeRate();
       document.getElementById('dash-fees-collected').textContent = `RM${collected}`;
       document.getElementById('dash-fees-status-pill').textContent = `${paidCnt}/${activeList.length} Selesai`;
-      document.getElementById('dash-fees-target').textContent = `Sasaran penuh: RM${activeList.length * 25}`;
+      document.getElementById('dash-fees-target').textContent = `Sasaran penuh: RM${activeList.length * feeRate} (RM${feeRate}/ahli)`;
 
       const grid = document.getElementById('calendar-days-grid');
       const firstDay = new Date(state.calYear, state.calMonth, 1).getDay();
@@ -3602,14 +3619,38 @@
     // =========================================================================
     // TAB 4: FEES
     // =========================================================================
+    function updateAnnualFeeRate() {
+      const inputEl = document.getElementById('fee-rate-input');
+      const newRate = Math.max(1, Number(inputEl?.value) || 0);
+      if (!newRate) {
+        showToast('Sila masukkan kadar yuran RM yang sah.', 'warning');
+        return;
+      }
+      state.annualFeeRate = newRate;
+
+      state.students.forEach((st) => {
+        if (st.feeStatus === 'Sudah Bayar') {
+          st.feeAmount = newRate;
+        } else if (st.feeStatus === 'Separa' && (Number(st.feeAmount) || 0) >= newRate) {
+          st.feeStatus = 'Sudah Bayar';
+        }
+      });
+
+      renderFeesTable();
+      renderDashboardAndCalendar();
+      postToGoogleSheets({ action: 'syncStudents', students: state.students });
+      showToast(`Kadar yuran tahunan dikemaskini kepada RM${newRate} seorang!`, 'success');
+    }
+
     function updateStudentFee(studentId, field, value) {
       const st = state.students.find((s) => s.id === studentId);
       if (!st) return;
+      const feeRate = getAnnualFeeRate();
 
       if (field === 'feeStatus') {
         st.feeStatus = value;
-        if (value === 'Sudah Bayar' && (Number(st.feeAmount) || 0) < 25) {
-          st.feeAmount = 25;
+        if (value === 'Sudah Bayar' && (Number(st.feeAmount) || 0) < feeRate) {
+          st.feeAmount = feeRate;
           if (!st.feeDate || st.feeDate === '-') st.feeDate = new Date().toISOString().slice(0, 10);
         } else if (value === 'Belum Bayar') {
           st.feeAmount = 0;
@@ -3618,7 +3659,7 @@
       } else if (field === 'feeAmount') {
         const amt = Math.max(0, Number(value) || 0);
         st.feeAmount = amt;
-        if (amt >= 25) st.feeStatus = 'Sudah Bayar';
+        if (amt >= feeRate) st.feeStatus = 'Sudah Bayar';
         else if (amt > 0) st.feeStatus = 'Separa';
         else st.feeStatus = 'Belum Bayar';
       } else if (field === 'feeDate') {
@@ -3641,12 +3682,13 @@
       const grid = document.getElementById('fee-form-summary-grid');
       if (!grid) return;
 
+      const feeRate = getAnnualFeeRate();
       const forms = ['Tingkatan 1', 'Tingkatan 2', 'Tingkatan 3', 'Tingkatan 4', 'Tingkatan 5'];
       grid.innerHTML = forms
         .map((fName) => {
           const list = activeStudents.filter((s) => s.form === fName);
           const totalAmt = list.reduce((sum, s) => sum + (Number(s.feeAmount) || 0), 0);
-          const targetAmt = list.length * 25;
+          const targetAmt = list.length * feeRate;
           const paidCnt = list.filter((s) => s.feeStatus === 'Sudah Bayar').length;
           const isSelected = selectedForm === fName;
 
@@ -3676,14 +3718,20 @@
 
     function renderFeesTable() {
       const activeList = getActiveStudents();
+      const feeRate = getAnnualFeeRate();
+      const rateInput = document.getElementById('fee-rate-input');
+      if (rateInput) rateInput.value = String(feeRate);
+
       const totalCollected = activeList.reduce((sum, s) => sum + (Number(s.feeAmount) || 0), 0);
       const paidCount = activeList.filter((s) => s.feeStatus === 'Sudah Bayar').length;
       const partialCount = activeList.filter((s) => s.feeStatus === 'Separa').length;
       const pendingCount = activeList.filter((s) => s.feeStatus === 'Belum Bayar').length;
 
       document.getElementById('fee-total-collected').textContent = `RM${totalCollected}`;
-      document.getElementById('fee-target-summary').textContent = `Sasaran penuh: RM${activeList.length * 25}`;
+      document.getElementById('fee-target-summary').textContent = `Sasaran penuh: RM${activeList.length * feeRate}`;
       document.getElementById('fee-paid-count').textContent = `${paidCount} Ahli`;
+      const rateSub = document.getElementById('fee-rate-subtitle');
+      if (rateSub) rateSub.textContent = `Yuran tahunan RM${feeRate} selesai`;
       document.getElementById('fee-partial-count').textContent = `${partialCount} Ahli`;
       document.getElementById('fee-pending-count').textContent = `${pendingCount} Ahli`;
 
